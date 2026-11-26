@@ -183,16 +183,27 @@
 
         <!-- 1.1 SHOPS MAIN VIEW (2-Column Grid Layout) -->
         <section id="view-dealers-shops" class="hidden space-y-4">
-            <!-- Combined Capital Box -->
-            <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-emerald-200 flex justify-between items-center gap-2">
-                <div>
-                    <p class="text-[10px] font-bold uppercase text-emerald-700">Combined Business Capital (එකතුව ඉතිරි මුදල)</p>
-                    <p id="dealersAvailableCapitalDisplay" class="text-base font-black text-slate-800">Rs. 0.00</p>
-                    <p class="text-[10px] text-slate-500">ආරම්භක Capital: <span id="dealersBaseCapitalDisplay" class="font-bold text-slate-700">Rs. 0.00</span> | මුළු වියදම්: <span id="dealersSpentCapitalDisplay" class="font-bold text-rose-600">Rs. 0.00</span></p>
+            <!-- Combined Capital + Bank Balance Box -->
+            <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-emerald-200 space-y-2.5">
+                <div class="flex justify-between items-start gap-2">
+                    <div>
+                        <p class="text-[10px] font-bold uppercase text-emerald-700">Available Capital / Cash (ඉතිරි මුදල)</p>
+                        <p id="dealersAvailableCapitalDisplay" class="text-base font-black text-slate-800">Rs. 0.00</p>
+                        <p class="text-[10px] text-slate-500">Base: <span id="dealersBaseCapitalDisplay" class="font-bold text-slate-700">Rs. 0.00</span> | වියදම්: <span id="dealersSpentCapitalDisplay" class="font-bold text-rose-600">Rs. 0.00</span></p>
+                    </div>
+                    <div class="flex flex-col gap-1.5 shrink-0">
+                        <button onclick="openCapitalModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold px-2.5 py-1.5 rounded-xl shadow-sm">
+                            <i class="fa-solid fa-coins mr-1"></i>Capital ඇඩ්
+                        </button>
+                        <button onclick="openBankDepositModal()" class="bg-sky-600 hover:bg-sky-700 text-white text-[10px] font-bold px-2.5 py-1.5 rounded-xl shadow-sm">
+                            <i class="fa-solid fa-building-columns mr-1"></i>බැංකුවට දාන්න
+                        </button>
+                    </div>
                 </div>
-                <button onclick="openCapitalModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold px-3 py-2 rounded-xl shadow-sm shrink-0">
-                    <i class="fa-solid fa-coins mr-1"></i>Capital ඇඩ්
-                </button>
+                <div class="bg-sky-50 border border-sky-200 rounded-xl px-3 py-2 flex justify-between items-center text-xs">
+                    <span class="font-bold text-sky-900 flex items-center gap-1.5"><i class="fa-solid fa-building-columns text-sky-600"></i>Bank Balance (බැංකුවේ මුදල):</span>
+                    <span id="dealersBankBalanceDisplay" class="font-black text-sky-700">Rs. 0.00</span>
+                </div>
             </div>
 
             <div class="flex justify-between items-center gap-2 mb-1">
@@ -248,16 +259,27 @@
 
         <!-- 2.1 FARM SHOPS / BUYERS GRID (2-Column Layout) -->
         <section id="view-farm-shops" class="hidden space-y-4">
-            <!-- Combined Capital Box -->
-            <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-amber-200 flex justify-between items-center gap-2">
-                <div>
-                    <p class="text-[10px] font-bold uppercase text-amber-700">Combined Business Capital (එකතුව ඉතිරි මුදල)</p>
-                    <p id="farmAvailableCapitalDisplay" class="text-base font-black text-slate-800">Rs. 0.00</p>
-                    <p class="text-[10px] text-slate-500">ආරම්භක Capital: <span id="farmBaseCapitalDisplay" class="font-bold text-slate-700">Rs. 0.00</span> | මුළු වියදම්: <span id="farmSpentCapitalDisplay" class="font-bold text-rose-600">Rs. 0.00</span></p>
+            <!-- Combined Capital + Bank Balance Box -->
+            <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-amber-200 space-y-2.5">
+                <div class="flex justify-between items-start gap-2">
+                    <div>
+                        <p class="text-[10px] font-bold uppercase text-amber-700">Available Capital / Cash (ඉතිරි මුදල)</p>
+                        <p id="farmAvailableCapitalDisplay" class="text-base font-black text-slate-800">Rs. 0.00</p>
+                        <p class="text-[10px] text-slate-500">Base: <span id="farmBaseCapitalDisplay" class="font-bold text-slate-700">Rs. 0.00</span> | වියදම්: <span id="farmSpentCapitalDisplay" class="font-bold text-rose-600">Rs. 0.00</span></p>
+                    </div>
+                    <div class="flex flex-col gap-1.5 shrink-0">
+                        <button onclick="openCapitalModal()" class="bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-bold px-2.5 py-1.5 rounded-xl shadow-sm">
+                            <i class="fa-solid fa-coins mr-1"></i>Capital ඇඩ්
+                        </button>
+                        <button onclick="openBankDepositModal()" class="bg-sky-600 hover:bg-sky-700 text-white text-[10px] font-bold px-2.5 py-1.5 rounded-xl shadow-sm">
+                            <i class="fa-solid fa-building-columns mr-1"></i>බැංකුවට දාන්න
+                        </button>
+                    </div>
                 </div>
-                <button onclick="openCapitalModal()" class="bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold px-3 py-2 rounded-xl shadow-sm shrink-0">
-                    <i class="fa-solid fa-coins mr-1"></i>Capital ඇඩ්
-                </button>
+                <div class="bg-sky-50 border border-sky-200 rounded-xl px-3 py-2 flex justify-between items-center text-xs">
+                    <span class="font-bold text-sky-900 flex items-center gap-1.5"><i class="fa-solid fa-building-columns text-sky-600"></i>Bank Balance (බැංකුවේ මුදල):</span>
+                    <span id="farmBankBalanceDisplay" class="font-black text-sky-700">Rs. 0.00</span>
+                </div>
             </div>
 
             <!-- Farm Production Daily Quick Input Widget -->
@@ -376,15 +398,24 @@
         <!-- SHARED EXPENSES TRACKER TAB -->
         <!-- ======================================================== -->
         <section id="view-expenses" class="hidden space-y-4">
-            <!-- Combined Capital Remaining Banner in Expenses -->
-            <div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 flex justify-between items-center">
+            <!-- Combined Capital & Bank Banner in Expenses -->
+            <div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 flex justify-between items-center gap-2">
                 <div>
-                    <p class="text-[10px] font-bold uppercase text-slate-500">වියදම් අඩු වූ පසු ඉතිරි Combined Capital</p>
-                    <p id="expensesAvailableCapitalDisplay" class="text-sm font-black text-emerald-700">Rs. 0.00</p>
+                    <p class="text-[10px] font-bold uppercase text-slate-500">ඉතිරි Cash/Capital | Bank Balance</p>
+                    <p class="text-xs font-black text-emerald-700">
+                        <span id="expensesAvailableCapitalDisplay">Rs. 0.00</span>
+                        <span class="text-slate-400 font-normal"> | </span>
+                        <span id="expensesBankBalanceDisplay" class="text-sky-700">Rs. 0.00</span>
+                    </p>
                 </div>
-                <button onclick="openCapitalModal()" class="text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1.5 rounded-lg">
-                    <i class="fa-solid fa-pen-to-square mr-1"></i>Capital
-                </button>
+                <div class="flex gap-1.5 shrink-0">
+                    <button onclick="openCapitalModal()" class="text-[10px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-1.5 rounded-lg">
+                        <i class="fa-solid fa-coins mr-1"></i>Capital
+                    </button>
+                    <button onclick="openBankDepositModal()" class="text-[10px] font-bold bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 px-2 py-1.5 rounded-lg">
+                        <i class="fa-solid fa-building-columns mr-1"></i>Bank
+                    </button>
+                </div>
             </div>
 
             <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200 flex flex-col space-y-2">
@@ -429,7 +460,7 @@
         </section>
 
         <!-- ======================================================== -->
-        <!-- SINGLE UNIFIED ADMIN DASHBOARD (COMBINED + SEPARATE) -->
+        <!-- SINGLE UNIFIED ADMIN DASHBOARD (COMBINED + SEPARATE + BANK) -->
         <!-- ======================================================== -->
         <section id="view-admin-unified" class="hidden space-y-4">
             <!-- Period Filter Bar -->
@@ -450,20 +481,37 @@
                 </div>
             </div>
 
-            <!-- 1. COMBINED CAPITAL + COMBINED NET PROFIT HERO CARD -->
+            <!-- 1. COMBINED CAPITAL + BANK BALANCE + COMBINED NET PROFIT HERO CARD -->
             <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-4 rounded-3xl shadow-lg space-y-3 border border-indigo-500/30">
                 <div class="flex justify-between items-start gap-2 border-b border-white/10 pb-3">
                     <div>
-                        <p class="text-[10px] font-bold uppercase tracking-wider text-indigo-300">Combined Capital (දෙකේම එකතුව ඉතිරි මුදල)</p>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-indigo-300">Available Capital / Cash (ඉතිරි මුදල - Bank අඩු කළ)</p>
                         <p id="unifiedAvailableCapital" class="text-2xl font-black text-amber-300 mt-0.5">Rs. 0.00</p>
                         <p class="text-[10px] text-slate-300 mt-0.5">
-                            Base Capital: <strong id="unifiedBaseCapital" class="text-white">Rs. 0.00</strong> |
-                            All-Time Sales: <strong id="unifiedAllRev" class="text-emerald-300">Rs. 0.00</strong> |
-                            All-Time Exp: <strong id="unifiedAllExp" class="text-rose-300">Rs. 0.00</strong>
+                            Base: <strong id="unifiedBaseCapital" class="text-white">Rs. 0.00</strong> |
+                            Sales: <strong id="unifiedAllRev" class="text-emerald-300">Rs. 0.00</strong> |
+                            Exp: <strong id="unifiedAllExp" class="text-rose-300">Rs. 0.00</strong> |
+                            Bank: <strong id="unifiedAllBank" class="text-sky-300">Rs. 0.00</strong>
                         </p>
                     </div>
-                    <button onclick="openCapitalModal()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold px-3 py-2 rounded-xl shadow shrink-0">
-                        <i class="fa-solid fa-coins mr-1"></i>Capital ඇඩ්
+                    <div class="flex flex-col gap-1.5 shrink-0">
+                        <button onclick="openCapitalModal()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold px-3 py-1.5 rounded-xl shadow">
+                            <i class="fa-solid fa-coins mr-1"></i>Capital ඇඩ්
+                        </button>
+                        <button onclick="openBankDepositModal()" class="bg-sky-500 hover:bg-sky-400 text-white text-[11px] font-extrabold px-3 py-1.5 rounded-xl shadow">
+                            <i class="fa-solid fa-building-columns mr-1"></i>බැංකුවට දාන්න
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bank Balance Dedicated Highlight Strip -->
+                <div class="bg-sky-950/80 border border-sky-400/30 rounded-2xl p-3 flex justify-between items-center">
+                    <div>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-sky-300"><i class="fa-solid fa-building-columns mr-1"></i>Bank Account Balance (බැංකුවට එකතු වූ මුදල)</p>
+                        <p id="unifiedBankBalance" class="text-xl font-black text-sky-300 mt-0.5">Rs. 0.00</p>
+                    </div>
+                    <button onclick="openBankDepositModal()" class="bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-400/40 text-xs font-bold px-3 py-1.5 rounded-xl">
+                        + Deposit
                     </button>
                 </div>
 
@@ -544,7 +592,18 @@
                 </div>
             </div>
 
-            <!-- 3. COMPARISON CHARTS (SEPARATE + COMBINED) -->
+            <!-- 3. BANK DEPOSITS HISTORY CARD -->
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-sky-200 space-y-2.5">
+                <div class="flex justify-between items-center border-b pb-2">
+                    <h4 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                        <i class="fa-solid fa-building-columns text-sky-600"></i> බැංකුවට දැමූ මුදල් ඉතිහාසය (Bank Deposits)
+                    </h4>
+                    <button onclick="openBankDepositModal()" class="text-[10px] font-bold bg-sky-600 hover:bg-sky-700 text-white px-2.5 py-1 rounded-lg">+ Deposit</button>
+                </div>
+                <div id="bankDepositsHistoryList" class="space-y-2 max-h-48 overflow-y-auto"></div>
+            </div>
+
+            <!-- 4. COMPARISON CHARTS (SEPARATE + COMBINED) -->
             <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
                 <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Food Dealers vs Poultry Farm සංසන්දනය</h4>
                 <div class="h-56 relative">
@@ -562,6 +621,37 @@
 
     </main>
 
+    <!-- MODAL: BANK DEPOSIT (ADD MONEY TO BANK -> DEDUCT FROM AVAILABLE CAPITAL) -->
+    <div id="bankDepositModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-xs rounded-2xl shadow-2xl p-4 space-y-3">
+            <div class="flex justify-between items-center border-b pb-2">
+                <h3 class="text-sm font-extrabold text-slate-800 flex items-center gap-1.5">
+                    <i class="fa-solid fa-building-columns text-sky-600"></i> බැංකුවට මුදල් තැන්පත් කිරීම
+                </h3>
+                <button onclick="closeBankDepositModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <p class="text-xs text-slate-500">මෙහි ඇතුළත් කරන මුදල ඉතිරි මුදලින් (Available Capital) අඩුවී <strong>Bank Balance</strong> එකට එකතු වේ.</p>
+            <form onsubmit="handleSaveBankDeposit(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">තැන්පත් කරන මුදල (Amount - Rs.)</label>
+                    <input type="number" step="0.01" min="0.01" id="bankDepositAmountInput" required placeholder="0.00" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-sm font-bold focus:ring-2 focus:ring-sky-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">දිනය (Date)</label>
+                    <input type="date" id="bankDepositDateInput" required class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2 text-xs font-semibold focus:ring-2 focus:ring-sky-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">සටහන (Optional Note)</label>
+                    <input type="text" id="bankDepositNoteInput" placeholder="උදා: BOC Deposit / Daily Cash Deposit" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2 text-xs focus:ring-2 focus:ring-sky-500 outline-none">
+                </div>
+                <div class="flex gap-2 pt-1">
+                    <button type="button" onclick="closeBankDepositModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2 rounded-xl text-xs">අවලංගුයි</button>
+                    <button type="submit" class="flex-1 bg-sky-600 hover:bg-sky-700 text-white font-bold py-2 rounded-xl text-xs shadow-md">බැංකුවට දාන්න</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- MODAL: SET / ADD COMBINED BUSINESS CAPITAL -->
     <div id="capitalModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white w-full max-w-xs rounded-2xl shadow-2xl p-4 space-y-3">
@@ -569,7 +659,7 @@
                 <h3 id="capitalModalTitle" class="text-sm font-extrabold text-slate-800">Combined Business Capital</h3>
                 <button onclick="closeCapitalModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
-            <p class="text-xs text-slate-500">Food Dealers සහ Poultry Farm House දෙකේම මුදල් මෙම Capital එකට එකතු වේ; වියදම් මෙයින් අඩුවේ.</p>
+            <p class="text-xs text-slate-500">Food Dealers සහ Poultry Farm House දෙකේම මුදල් මෙම Capital එකට එකතු වේ; වියදම් සහ බැංකු තැන්පතු මෙයින් අඩුවේ.</p>
             <form onsubmit="handleSaveCapital(event)" class="space-y-3">
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 mb-1">Capital මුදල (Rs.)</label>
@@ -780,6 +870,7 @@
         const INITIAL_APP_DATA = {
             dealers: {
                 capital: 0,
+                bankDeposits: [],
                 shops: [
                     { id: 'dshop_1', name: 'සුපිරි වෙළඳසැල (City Mart)' },
                     { id: 'dshop_2', name: 'තේ කඩේ (Tea Center)' },
@@ -797,6 +888,7 @@
             },
             farm: {
                 capital: 0,
+                bankDeposits: [],
                 shops: [
                     { id: 'fshop_1', name: 'බිත්තර වෙළඳසැල (Egg Hub Kandy)' },
                     { id: 'fshop_2', name: 'කුකුළු මස් පියස (Poultry Mart)' },
@@ -850,6 +942,8 @@
             if (!window.db.farm) window.db.farm = { ...INITIAL_APP_DATA.farm };
             if (typeof window.db.dealers.capital !== 'number') window.db.dealers.capital = Number(window.db.dealers.capital || 0);
             if (typeof window.db.farm.capital !== 'number') window.db.farm.capital = Number(window.db.farm.capital || 0);
+            if (!Array.isArray(window.db.dealers.bankDeposits)) window.db.dealers.bankDeposits = [];
+            if (!Array.isArray(window.db.farm.bankDeposits)) window.db.farm.bankDeposits = [];
         }
 
         window.saveLocalOnly = function() {
@@ -864,7 +958,7 @@
             }
         }
 
-        // UNIFIED CAPITAL + PROFIT CALCULATIONS
+        // UNIFIED CAPITAL + BANK DEPOSIT + PROFIT CALCULATIONS
         function getAllTimeRevenue(biz) {
             let rev = 0;
             const dailySales = (window.db[biz] && window.db[biz].dailySales) || {};
@@ -895,6 +989,21 @@
             return exp;
         }
 
+        function getAllBankDeposits() {
+            const dList = Array.isArray(window.db.dealers?.bankDeposits) ? window.db.dealers.bankDeposits : [];
+            const fList = Array.isArray(window.db.farm?.bankDeposits) ? window.db.farm.bankDeposits : [];
+            const merged = [
+                ...dList.map(entry => ({ ...entry, biz: entry.biz || 'dealers' })),
+                ...fList.map(entry => ({ ...entry, biz: entry.biz || 'farm' }))
+            ];
+            merged.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+            return merged;
+        }
+
+        function getTotalBankDeposits() {
+            return getAllBankDeposits().reduce((sum, d) => sum + (Number(d.amount) || 0), 0);
+        }
+
         function getCombinedCapitalSummary() {
             const dealersBase = Number((window.db.dealers && window.db.dealers.capital) || 0);
             const farmBase = Number((window.db.farm && window.db.farm.capital) || 0);
@@ -908,39 +1017,92 @@
             const farmExp = getAllTimeExpenses('farm');
             const totalExpenses = dealersExp + farmExp;
 
-            const availableCapital = baseCapital + totalRevenue - totalExpenses;
+            const bankBalance = getTotalBankDeposits();
+            const availableCapital = baseCapital + totalRevenue - totalExpenses - bankBalance;
             return {
                 baseCapital,
                 totalRevenue,
                 totalExpenses,
-                availableCapital,
-                dealersBase,
-                farmBase
+                bankBalance,
+                availableCapital
             };
         }
 
         function updateCapitalDisplays(biz) {
-            const { baseCapital, totalExpenses, availableCapital } = getCombinedCapitalSummary();
+            const { baseCapital, totalExpenses, bankBalance, availableCapital } = getCombinedCapitalSummary();
             const targetBiz = biz || activeBusiness;
 
             if (targetBiz === 'dealers') {
                 const availEl = document.getElementById('dealersAvailableCapitalDisplay');
                 const baseEl = document.getElementById('dealersBaseCapitalDisplay');
                 const spentEl = document.getElementById('dealersSpentCapitalDisplay');
+                const bankEl = document.getElementById('dealersBankBalanceDisplay');
                 if (availEl) availEl.innerText = `Rs. ${availableCapital.toFixed(2)}`;
                 if (baseEl) baseEl.innerText = `Rs. ${baseCapital.toFixed(2)}`;
                 if (spentEl) spentEl.innerText = `Rs. ${totalExpenses.toFixed(2)}`;
+                if (bankEl) bankEl.innerText = `Rs. ${bankBalance.toFixed(2)}`;
             } else if (targetBiz === 'farm') {
                 const availEl = document.getElementById('farmAvailableCapitalDisplay');
                 const baseEl = document.getElementById('farmBaseCapitalDisplay');
                 const spentEl = document.getElementById('farmSpentCapitalDisplay');
+                const bankEl = document.getElementById('farmBankBalanceDisplay');
                 if (availEl) availEl.innerText = `Rs. ${availableCapital.toFixed(2)}`;
                 if (baseEl) baseEl.innerText = `Rs. ${baseCapital.toFixed(2)}`;
                 if (spentEl) spentEl.innerText = `Rs. ${totalExpenses.toFixed(2)}`;
+                if (bankEl) bankEl.innerText = `Rs. ${bankBalance.toFixed(2)}`;
             }
 
             const expAvailEl = document.getElementById('expensesAvailableCapitalDisplay');
+            const expBankEl = document.getElementById('expensesBankBalanceDisplay');
             if (expAvailEl) expAvailEl.innerText = `Rs. ${availableCapital.toFixed(2)}`;
+            if (expBankEl) expBankEl.innerText = `Rs. ${bankBalance.toFixed(2)}`;
+        }
+
+        // BANK DEPOSIT MODAL HANDLERS
+        function openBankDepositModal() {
+            document.getElementById('bankDepositAmountInput').value = '';
+            document.getElementById('bankDepositDateInput').value = getTodayISO();
+            document.getElementById('bankDepositNoteInput').value = '';
+            document.getElementById('bankDepositModal').classList.remove('hidden');
+            document.getElementById('bankDepositAmountInput').focus();
+        }
+
+        function closeBankDepositModal() {
+            document.getElementById('bankDepositModal').classList.add('hidden');
+        }
+
+        function handleSaveBankDeposit(e) {
+            e.preventDefault();
+            const amount = parseFloat(document.getElementById('bankDepositAmountInput').value);
+            const date = document.getElementById('bankDepositDateInput').value || getTodayISO();
+            const note = document.getElementById('bankDepositNoteInput').value.trim();
+
+            if (isNaN(amount) || amount <= 0) return;
+
+            const targetStore = activeBusiness === 'farm' ? window.db.farm : window.db.dealers;
+            if (!Array.isArray(targetStore.bankDeposits)) targetStore.bankDeposits = [];
+
+            targetStore.bankDeposits.push({
+                id: 'bank_' + Date.now(),
+                amount: amount,
+                date: date,
+                note: note || (activeBusiness === 'farm' ? 'Poultry Farm Deposit' : 'Food Dealers Deposit'),
+                biz: activeBusiness || 'dealers'
+            });
+
+            triggerSave();
+            closeBankDepositModal();
+            updateCapitalDisplays(activeBusiness);
+            window.refreshCurrentView();
+        }
+
+        function deleteBankDeposit(depositId, biz) {
+            if (!confirm('මෙම බැංකු තැන්පතු සටහන ඉවත් කිරීමට අවශ්‍යද?')) return;
+            const targetBiz = biz === 'farm' ? 'farm' : 'dealers';
+            window.db[targetBiz].bankDeposits = (window.db[targetBiz].bankDeposits || []).filter(d => d.id !== depositId);
+            triggerSave();
+            updateCapitalDisplays(activeBusiness);
+            window.refreshCurrentView();
         }
 
         function openCapitalModal() {
@@ -970,7 +1132,6 @@
             const currentCombined = dealersCap + farmCap;
 
             if (mode === 'set') {
-                // Store combined capital in dealers.capital and zero farm.capital to avoid double counting
                 window.db.dealers.capital = rawVal;
                 window.db.farm.capital = 0;
             } else {
@@ -1009,6 +1170,7 @@
             document.getElementById('farmDateInput').value = today;
             document.getElementById('farmProductionDateInput').value = today;
             document.getElementById('expenseDateInput').value = today;
+            document.getElementById('bankDepositDateInput').value = today;
             document.getElementById('adminUnifiedMonthPicker').value = month;
             document.getElementById('adminUnifiedWeekPicker').value = week;
             document.getElementById('adminUnifiedDayPicker').value = today;
@@ -1988,6 +2150,30 @@
             };
         }
 
+        function renderBankDepositsHistory() {
+            const listEl = document.getElementById('bankDepositsHistoryList');
+            if (!listEl) return;
+            const deposits = getAllBankDeposits();
+            if (deposits.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-2">තවම බැංකු තැන්පතු ඇතුළත් කර නැත.</p>`;
+                return;
+            }
+            listEl.innerHTML = deposits.map(dep => `
+                <div class="flex justify-between items-center gap-2 p-2.5 bg-sky-50/70 border border-sky-200 rounded-xl">
+                    <div>
+                        <p class="text-xs font-bold text-slate-800">${escapeHtml(dep.note || 'Bank Deposit')}</p>
+                        <p class="text-[10px] text-slate-500">${escapeHtml(dep.date || '')} • <span class="font-semibold text-sky-700">${dep.biz === 'farm' ? 'Poultry Farm' : 'Food Dealers'}</span></p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-black text-sky-700">+ Rs. ${Number(dep.amount || 0).toFixed(2)}</span>
+                        <button onclick="deleteBankDeposit('${escapeJsAttr(dep.id)}', '${escapeJsAttr(dep.biz)}')" class="text-slate-400 hover:text-rose-600 p-1">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
         function renderUnifiedAdminDashboard() {
             const activeVal = unifiedAdminPeriod === 'daily'
                 ? document.getElementById('adminUnifiedDayPicker').value
@@ -2004,11 +2190,13 @@
             const combinedPeriodExp = dMetrics.exp + fMetrics.exp;
             const combinedPeriodProfit = dMetrics.netProfit + fMetrics.netProfit;
 
-            // Combined Capital & Profit UI
+            // Combined Capital, Bank & Profit UI
             document.getElementById('unifiedAvailableCapital').innerText = `Rs. ${cap.availableCapital.toFixed(2)}`;
             document.getElementById('unifiedBaseCapital').innerText = `Rs. ${cap.baseCapital.toFixed(2)}`;
             document.getElementById('unifiedAllRev').innerText = `Rs. ${cap.totalRevenue.toFixed(2)}`;
             document.getElementById('unifiedAllExp').innerText = `Rs. ${cap.totalExpenses.toFixed(2)}`;
+            document.getElementById('unifiedAllBank').innerText = `Rs. ${cap.bankBalance.toFixed(2)}`;
+            document.getElementById('unifiedBankBalance').innerText = `Rs. ${cap.bankBalance.toFixed(2)}`;
 
             document.getElementById('unifiedCombinedNetProfit').innerText = `Rs. ${combinedPeriodProfit.toFixed(2)}`;
             document.getElementById('unifiedPeriodRev').innerText = `Rs. ${combinedPeriodRev.toFixed(2)}`;
@@ -2054,6 +2242,8 @@
             } else {
                 fBadge.className = 'text-[10px] px-2 py-0.5 rounded-full font-extrabold bg-rose-50 text-rose-700';
             }
+
+            renderBankDepositsHistory();
 
             // Comparison Bar Chart: Food Dealers vs Poultry Farm
             const ctxBar = document.getElementById('unifiedComparisonBarChart').getContext('2d');
