@@ -443,13 +443,19 @@
             <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 space-y-3">
                 <div class="flex justify-between items-center gap-2 border-b pb-2">
                     <h3 class="text-sm font-bold text-slate-800">දෛනික වියදම් සටහන</h3>
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-1.5 flex-wrap justify-end">
+                        <button id="homeExpenseSelectBtn" type="button" onclick="toggleHomeExpenseSelectionMode()" class="hidden bg-amber-500 hover:bg-amber-600 text-white text-[10px] px-2.5 py-1 rounded-lg font-bold shadow-sm transition">
+                            <i class="fa-solid fa-house-user mr-1"></i>ගෙදර වියදම් Select
+                        </button>
                         <button id="expensesOrderBtn" onclick="toggleOrderMode('expenses')" class="bg-slate-800 hover:bg-slate-900 text-white text-[10px] px-2.5 py-1 rounded-lg font-bold transition">
                             <i class="fa-solid fa-arrows-up-down-left-right mr-1"></i>Order වෙනස් කරන්න
                         </button>
                         <span id="dailyExpenseTotalBadge" class="text-xs font-extrabold text-rose-600 bg-rose-50 px-2.5 py-1 rounded-full">Rs. 0.00</span>
                     </div>
                 </div>
+                <p id="homeExpenseHelperBanner" class="hidden text-[11px] bg-amber-50 text-amber-900 border border-amber-200 rounded-xl px-3 py-2 font-semibold">
+                    ගෙදර වියදම් වර්ග මත tap/click කර select කරන්න. අවසන් වූ පසු <strong>Confirm Selection</strong> ඔබන්න.
+                </p>
                 <!-- Search Bar for Expense Categories -->
                 <div class="relative">
                     <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-xs text-slate-400"></i>
@@ -549,8 +555,18 @@
                             <strong id="sepDealersRev" class="text-slate-800 font-extrabold">Rs. 0.00</strong>
                         </div>
                         <div class="bg-rose-50/70 rounded-xl p-2">
-                            <span class="text-slate-500 block text-[10px]">වියදම් (Expenses)</span>
+                            <span class="text-slate-500 block text-[10px]">මුළු වියදම් (Total Exp)</span>
                             <strong id="sepDealersExp" class="text-rose-700 font-extrabold">Rs. 0.00</strong>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 text-[11px]">
+                        <div class="bg-amber-50/80 border border-amber-200/70 rounded-xl p-2">
+                            <span class="text-amber-800 block text-[10px] font-bold"><i class="fa-solid fa-house-user mr-1"></i>ගෙදර වියදම් (Home)</span>
+                            <strong id="sepDealersHomeExp" class="text-amber-900 font-extrabold">Rs. 0.00</strong>
+                        </div>
+                        <div class="bg-teal-50/80 border border-teal-200/70 rounded-xl p-2">
+                            <span class="text-teal-800 block text-[10px] font-bold"><i class="fa-solid fa-briefcase mr-1"></i>Business Expenses</span>
+                            <strong id="sepDealersBizExp" class="text-teal-900 font-extrabold">Rs. 0.00</strong>
                         </div>
                     </div>
                 </div>
@@ -842,11 +858,11 @@
             const dealersDocRef = doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'food_dealers', 'state');
             const farmDocRef = doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'poultry_farm', 'state');
             onSnapshot(dealersDocRef, (snap) => {
-                if (snap.exists()) { window.db.dealers = snap.data(); window.saveLocalOnly(); window.refreshCurrentView(); }
+                if (snap.exists()) { window.db.dealers = snap.data(); window.ensureSchemaIntegrity(); window.saveLocalOnly(); window.refreshCurrentView(); }
                 else window.saveCloudDatabase();
             }, (error) => { console.error('Food Dealers Firestore error:', error); updateCloudStatus('offline', 'Cloud Rules Error'); });
             onSnapshot(farmDocRef, (snap) => {
-                if (snap.exists()) { window.db.farm = snap.data(); window.saveLocalOnly(); window.refreshCurrentView(); }
+                if (snap.exists()) { window.db.farm = snap.data(); window.ensureSchemaIntegrity(); window.saveLocalOnly(); window.refreshCurrentView(); }
                 else window.saveCloudDatabase();
             }, (error) => { console.error('Farm Firestore error:', error); updateCloudStatus('offline', 'Cloud Rules Error'); });
         };
@@ -871,6 +887,7 @@
             dealers: {
                 capital: 0,
                 bankDeposits: [],
+                homeExpenseCategories: [],
                 shops: [
                     { id: 'dshop_1', name: 'සුපිරි වෙළඳසැල (City Mart)' },
                     { id: 'dshop_2', name: 'තේ කඩේ (Tea Center)' },
@@ -914,6 +931,8 @@
         let expenseSearchQuery = '';
         let unifiedAdminPeriod = 'monthly';
         let orderEditing = { shops: false, expenses: false };
+        let homeExpenseSelecting = false;
+        let draftHomeExpenseSet = new Set();
         let draggedIndex = null;
 
         let unifiedComparisonChart = null;
@@ -924,6 +943,18 @@
             initDateFields();
             openLandingPage();
             if (window.startCloudSync) window.startCloudSync();
+        };
+
+        window.ensureSchemaIntegrity = function() {
+            if (!window.db.dealers) window.db.dealers = { ...INITIAL_APP_DATA.dealers };
+            if (!window.db.farm) window.db.farm = { ...INITIAL_APP_DATA.farm };
+            if (typeof window.db.dealers.capital !== 'number') window.db.dealers.capital = Number(window.db.dealers.capital || 0);
+            if (typeof window.db.farm.capital !== 'number') window.db.farm.capital = Number(window.db.farm.capital || 0);
+            if (!Array.isArray(window.db.dealers.bankDeposits)) window.db.dealers.bankDeposits = [];
+            if (!Array.isArray(window.db.farm.bankDeposits)) window.db.farm.bankDeposits = [];
+            if (!Array.isArray(window.db.dealers.homeExpenseCategories)) window.db.dealers.homeExpenseCategories = [];
+            if (!Array.isArray(window.db.dealers.expenseCategories)) window.db.dealers.expenseCategories = [];
+            if (!window.db.dealers.dailyExpenses) window.db.dealers.dailyExpenses = {};
         };
 
         function loadLocalDatabase() {
@@ -938,12 +969,7 @@
                 window.db = INITIAL_APP_DATA;
                 window.saveLocalOnly();
             }
-            if (!window.db.dealers) window.db.dealers = { ...INITIAL_APP_DATA.dealers };
-            if (!window.db.farm) window.db.farm = { ...INITIAL_APP_DATA.farm };
-            if (typeof window.db.dealers.capital !== 'number') window.db.dealers.capital = Number(window.db.dealers.capital || 0);
-            if (typeof window.db.farm.capital !== 'number') window.db.farm.capital = Number(window.db.farm.capital || 0);
-            if (!Array.isArray(window.db.dealers.bankDeposits)) window.db.dealers.bankDeposits = [];
-            if (!Array.isArray(window.db.farm.bankDeposits)) window.db.farm.bankDeposits = [];
+            window.ensureSchemaIntegrity();
         }
 
         window.saveLocalOnly = function() {
@@ -956,6 +982,84 @@
             } else {
                 window.saveLocalOnly();
             }
+        }
+
+        // FOOD DEALERS HOME VS BUSINESS EXPENSE HELPERS
+        function isDealersHomeCategory(cat) {
+            const homeList = (window.db.dealers && window.db.dealers.homeExpenseCategories) || [];
+            return homeList.includes(cat);
+        }
+
+        function splitDealersDayExpenses(dayExpensesObj) {
+            let homeExp = 0;
+            let bizExp = 0;
+            const entries = dayExpensesObj || {};
+            Object.keys(entries).forEach(cat => {
+                const amt = Number(entries[cat] || 0);
+                if (isDealersHomeCategory(cat)) {
+                    homeExp += amt;
+                } else {
+                    bizExp += amt;
+                }
+            });
+            return {
+                homeExp,
+                bizExp,
+                totalExp: homeExp + bizExp
+            };
+        }
+
+        function updateHomeExpenseButtonUI() {
+            const btn = document.getElementById('homeExpenseSelectBtn');
+            const banner = document.getElementById('homeExpenseHelperBanner');
+            if (!btn || !banner) return;
+
+            if (activeBusiness !== 'dealers') {
+                btn.classList.add('hidden');
+                banner.classList.add('hidden');
+                return;
+            }
+
+            btn.classList.remove('hidden');
+            if (homeExpenseSelecting) {
+                btn.className = "bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] px-2.5 py-1 rounded-lg font-extrabold shadow-sm transition";
+                btn.innerHTML = `<i class="fa-solid fa-check mr-1"></i>Confirm Selection`;
+                banner.classList.remove('hidden');
+            } else {
+                btn.className = "bg-amber-500 hover:bg-amber-600 text-white text-[10px] px-2.5 py-1 rounded-lg font-bold shadow-sm transition";
+                btn.innerHTML = `<i class="fa-solid fa-house-user mr-1"></i>ගෙදර වියදම් Select`;
+                banner.classList.add('hidden');
+            }
+        }
+
+        function toggleHomeExpenseSelectionMode() {
+            if (activeBusiness !== 'dealers') return;
+            if (!homeExpenseSelecting) {
+                homeExpenseSelecting = true;
+                orderEditing.expenses = false;
+                updateOrderButtonsUI();
+                draftHomeExpenseSet = new Set(window.db.dealers.homeExpenseCategories || []);
+                updateHomeExpenseButtonUI();
+                loadDailyExpenses();
+            } else {
+                window.db.dealers.homeExpenseCategories = Array.from(draftHomeExpenseSet);
+                homeExpenseSelecting = false;
+                triggerSave();
+                updateHomeExpenseButtonUI();
+                loadDailyExpenses();
+                updateCapitalDisplays('dealers');
+                alert('ගෙදර වියදම් වර්ග ස්ථිරව තෝරා සුරැකුණි. සැමදාම Admin එකට වෙනම යයි!');
+            }
+        }
+
+        function toggleDraftHomeExpenseCategory(cat) {
+            if (!homeExpenseSelecting) return;
+            if (draftHomeExpenseSet.has(cat)) {
+                draftHomeExpenseSet.delete(cat);
+            } else {
+                draftHomeExpenseSet.add(cat);
+            }
+            loadDailyExpenses();
         }
 
         // UNIFIED CAPITAL + BANK DEPOSIT + PROFIT CALCULATIONS
@@ -1239,6 +1343,10 @@
         function toggleOrderMode(type) {
             if (!orderEditing[type]) {
                 orderEditing[type] = true;
+                if (type === 'expenses') {
+                    homeExpenseSelecting = false;
+                    updateHomeExpenseButtonUI();
+                }
                 updateOrderButtonsUI();
                 if (type === 'shops') {
                     if (activeBusiness === 'dealers') renderDealersShopsGrid();
@@ -1354,6 +1462,7 @@
             activeBusiness = null;
             orderEditing.shops = false;
             orderEditing.expenses = false;
+            homeExpenseSelecting = false;
             hideAllViews();
             document.getElementById('view-landing').classList.remove('hidden');
             document.getElementById('bottomNav').classList.add('hidden');
@@ -1370,6 +1479,7 @@
             activeBusiness = biz;
             orderEditing.shops = false;
             orderEditing.expenses = false;
+            homeExpenseSelecting = false;
             document.getElementById('switchBizBtn').classList.remove('hidden');
             document.getElementById('bottomNav').classList.remove('hidden');
 
@@ -1457,6 +1567,7 @@
                 renderItemsTab();
             } else if (tab === 'expenses') {
                 updateOrderButtonsUI();
+                updateHomeExpenseButtonUI();
                 document.getElementById('view-expenses').classList.remove('hidden');
                 loadDailyExpenses();
             } else if (tab === 'admin') {
@@ -1958,6 +2069,7 @@
         }
 
         function loadDailyExpenses() {
+            updateHomeExpenseButtonUI();
             const date = document.getElementById('expenseDateInput').value;
             const container = document.getElementById('expensesListContainer');
             container.innerHTML = '';
@@ -1985,12 +2097,39 @@
 
             filteredEntries.forEach(({ cat, idx }) => {
                 const cost = dayExpenses[cat] || 0;
+                const isDealers = activeBusiness === 'dealers';
+                const isHome = isDealers && (homeExpenseSelecting ? draftHomeExpenseSet.has(cat) : isDealersHomeCategory(cat));
 
                 const itemRow = document.createElement('div');
-                itemRow.className = `flex items-center justify-between gap-2 p-2.5 bg-slate-50 border ${orderEditing.expenses ? 'border-emerald-500 ring-2 ring-emerald-200 cursor-grab active:cursor-grabbing' : 'border-slate-200'} rounded-xl`;
+                let rowClasses = `flex items-center justify-between gap-2 p-2.5 rounded-xl border transition `;
+                if (homeExpenseSelecting && isDealers) {
+                    rowClasses += isHome
+                        ? 'bg-amber-100/90 border-amber-500 ring-2 ring-amber-300 cursor-pointer'
+                        : 'bg-slate-50 border-slate-200 hover:border-amber-400 cursor-pointer';
+                    itemRow.onclick = (ev) => {
+                        if (ev.target && ev.target.tagName === 'INPUT') return;
+                        toggleDraftHomeExpenseCategory(cat);
+                    };
+                } else {
+                    rowClasses += isHome
+                        ? 'bg-amber-50/70 border-amber-300 '
+                        : 'bg-slate-50 border-slate-200 ';
+                    if (orderEditing.expenses) {
+                        rowClasses += 'border-emerald-500 ring-2 ring-emerald-200 cursor-grab active:cursor-grabbing';
+                    }
+                }
+                itemRow.className = rowClasses;
+
+                const tagBadge = isDealers
+                    ? (isHome
+                        ? `<span class="ml-1.5 text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-amber-200 text-amber-950">ගෙදර</span>`
+                        : `<span class="ml-1.5 text-[9px] font-bold px-1.5 py-0.5 rounded bg-teal-100 text-teal-800">Business</span>`)
+                    : '';
+
                 itemRow.innerHTML = `
                     ${orderEditing.expenses ? `<span class="text-emerald-600 text-xs px-1"><i class="fa-solid fa-grip-vertical"></i></span>` : ''}
-                    <span class="text-xs font-bold text-slate-700 flex-1">${escapeHtml(cat)}</span>
+                    ${homeExpenseSelecting && isDealers ? `<span class="text-amber-700 text-sm px-0.5"><i class="fa-solid ${isHome ? 'fa-square-check' : 'fa-square'}"></i></span>` : ''}
+                    <span class="text-xs font-bold text-slate-700 flex-1">${escapeHtml(cat)}${tagBadge}</span>
                     <div class="w-32 relative">
                         <span class="absolute left-2.5 top-2 text-xs text-slate-400 font-semibold">Rs.</span>
                         <input type="number" min="0" step="0.01" inputmode="decimal" value="${cost || ''}" placeholder="0.00"
@@ -2098,6 +2237,8 @@
         function computePeriodMetrics(biz) {
             let rev = 0;
             let exp = 0;
+            let homeExp = 0;
+            let bizExp = 0;
             let soldUnits = 0;
             let eggsProduced = 0;
             let eggsDamaged = 0;
@@ -2123,9 +2264,18 @@
             const dailyExpenses = (window.db[biz] && window.db[biz].dailyExpenses) || {};
             Object.keys(dailyExpenses).forEach(date => {
                 if (isDateInUnifiedPeriod(date)) {
-                    Object.values(dailyExpenses[date] || {}).forEach(c => {
-                        exp += Number(c || 0);
-                    });
+                    if (biz === 'dealers') {
+                        const split = splitDealersDayExpenses(dailyExpenses[date]);
+                        homeExp += split.homeExp;
+                        bizExp += split.bizExp;
+                        exp += split.totalExp;
+                    } else {
+                        Object.values(dailyExpenses[date] || {}).forEach(c => {
+                            const amt = Number(c || 0);
+                            bizExp += amt;
+                            exp += amt;
+                        });
+                    }
                 }
             });
 
@@ -2143,6 +2293,8 @@
             return {
                 rev,
                 exp,
+                homeExp,
+                bizExp,
                 netProfit: rev - exp,
                 soldUnits,
                 eggsProduced,
@@ -2211,10 +2363,12 @@
                 unifiedBadge.className = 'text-xs px-3 py-1 rounded-full font-black bg-rose-500/20 text-rose-300 border border-rose-400/30';
             }
 
-            // Food Dealers Separate UI
+            // Food Dealers Separate UI (including Home vs Business Expenses)
             document.getElementById('sepDealersNetProfit').innerText = `Rs. ${dMetrics.netProfit.toFixed(2)}`;
             document.getElementById('sepDealersRev').innerText = `Rs. ${dMetrics.rev.toFixed(2)}`;
             document.getElementById('sepDealersExp').innerText = `Rs. ${dMetrics.exp.toFixed(2)}`;
+            document.getElementById('sepDealersHomeExp').innerText = `Rs. ${dMetrics.homeExp.toFixed(2)}`;
+            document.getElementById('sepDealersBizExp').innerText = `Rs. ${dMetrics.bizExp.toFixed(2)}`;
             const dBadge = document.getElementById('sepDealersProfitBadge');
             if (dMetrics.netProfit >= 0) {
                 dBadge.innerText = 'PROFIT';
