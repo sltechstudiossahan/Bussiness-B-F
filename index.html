@@ -1542,9 +1542,6 @@
                         <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-lg">
                             <i class="${orderEditing.shops ? 'fa-solid fa-grip-vertical' : 'fa-solid fa-store'}"></i>
                         </div>
-                        <button onclick="event.stopPropagation(); deleteShop('${shop.id}')" class="text-slate-300 hover:text-rose-500 p-1">
-                            <i class="fa-solid fa-trash-can text-xs"></i>
-                        </button>
                     </div>
                     <div>
                         <h3 class="font-bold text-sm text-slate-800 group-hover:text-emerald-700 transition line-clamp-2">${escapeHtml(shop.name)}</h3>
@@ -1636,7 +1633,6 @@
                 box.innerHTML = `
                     <div class="flex justify-between items-start">
                         <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-lg"><i class="${orderEditing.shops ? 'fa-solid fa-grip-vertical' : 'fa-solid fa-feather-pointed'}"></i></div>
-                        <button onclick="event.stopPropagation(); deleteShop('${shop.id}')" class="text-slate-300 hover:text-rose-500 p-1"><i class="fa-solid fa-trash-can text-xs"></i></button>
                     </div>
                     <div>
                         <h3 class="font-bold text-sm text-slate-800 group-hover:text-amber-700 transition line-clamp-2">${escapeHtml(shop.name)}</h3>
@@ -2049,4 +2045,3 @@
     </script>
 </body>
 </html>
-```
