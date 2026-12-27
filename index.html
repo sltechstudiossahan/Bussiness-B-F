@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="si">
 <head>
@@ -90,6 +91,12 @@
         </form>
     </section>
 
+    <!-- TOAST / MESSAGE BOX (Replaces alert) -->
+    <div id="appToast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[120] hidden max-w-xs w-[90%] bg-slate-900 text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-sm shrink-0"></i>
+        <span id="appToastText" class="leading-snug"></span>
+    </div>
+
     <!-- TOP NAVIGATION HEADER -->
     <header id="mainHeader" class="bg-gradient-to-r from-emerald-800 to-teal-900 text-white p-4 sticky top-0 z-30 shadow-md">
         <div class="flex justify-between items-center">
@@ -126,18 +133,14 @@
     <!-- MAIN CONTAINER -->
     <main class="flex-1 overflow-y-auto p-4 pb-24 hide-scrollbar">
 
-        <!-- ======================================================== -->
         <!-- 0. MULTI-BUSINESS LANDING PAGE / SELECTOR -->
-        <!-- ======================================================== -->
         <section id="view-landing" class="space-y-5 pt-2">
             <div class="text-center space-y-1">
                 <h2 class="text-xl font-extrabold text-slate-800">ඔබගේ ව්‍යාපාරය තෝරන්න</h2>
                 <p class="text-xs text-slate-500 font-medium">Select Business Portal (Real-time Cloud Synchronized)</p>
             </div>
 
-            <!-- Business Selection Cards -->
             <div class="grid grid-cols-1 gap-4">
-                <!-- Business Card 1: Food Dealers -->
                 <div onclick="selectBusiness('dealers')" class="bg-gradient-to-br from-emerald-600 to-teal-800 text-white p-5 rounded-3xl shadow-xl hover:shadow-2xl transition transform active:scale-98 cursor-pointer relative overflow-hidden group border border-emerald-500/30">
                     <div class="absolute -right-4 -bottom-4 opacity-15 text-white group-hover:scale-110 transition duration-300">
                         <i class="fa-solid fa-store text-9xl"></i>
@@ -156,7 +159,6 @@
                     </div>
                 </div>
 
-                <!-- Business Card 2: Poultry Farm House -->
                 <div onclick="selectBusiness('farm')" class="bg-gradient-to-br from-amber-600 to-orange-700 text-white p-5 rounded-3xl shadow-xl hover:shadow-2xl transition transform active:scale-98 cursor-pointer relative overflow-hidden group border border-amber-500/30">
                     <div class="absolute -right-4 -bottom-4 opacity-15 text-white group-hover:scale-110 transition duration-300">
                         <i class="fa-solid fa-egg text-9xl"></i>
@@ -177,13 +179,8 @@
             </div>
         </section>
 
-        <!-- ======================================================== -->
-        <!-- BUSINESS 1: FOOD DEALERS SHARED MODULE VIEWS -->
-        <!-- ======================================================== -->
-
-        <!-- 1.1 SHOPS MAIN VIEW (2-Column Grid Layout) -->
+        <!-- 1.1 SHOPS MAIN VIEW -->
         <section id="view-dealers-shops" class="hidden space-y-4">
-            <!-- Combined Capital + Bank Balance Box -->
             <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-emerald-200 space-y-2.5">
                 <div class="flex justify-between items-start gap-2">
                     <div>
@@ -220,7 +217,6 @@
 
         <!-- 1.2 SHOP DETAIL VIEW -->
         <section id="view-dealers-shop-detail" class="hidden space-y-4">
-            <!-- Date Selector -->
             <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200 flex flex-col space-y-2">
                 <div class="flex justify-between items-center">
                     <label class="text-xs font-bold text-slate-600 flex items-center gap-1.5">
@@ -231,7 +227,6 @@
                 <input type="date" id="dealersDateInput" onchange="loadDealersShopData()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold focus:ring-2 focus:ring-emerald-500 outline-none">
             </div>
 
-            <!-- Active Shop Name Banner -->
             <div class="bg-gradient-to-r from-emerald-700 to-teal-800 text-white p-4 rounded-2xl shadow-md flex justify-between items-center">
                 <div>
                     <h2 id="dealersDetailShopTitle" class="text-lg font-extrabold">කඩේ නම</h2>
@@ -243,7 +238,6 @@
                 </div>
             </div>
 
-            <!-- Items List -->
             <div class="space-y-3">
                 <div class="flex justify-between items-center">
                     <h3 class="text-sm font-bold text-slate-700">භාණ්ඩ ලැයිස්තුව</h3>
@@ -253,13 +247,8 @@
             </div>
         </section>
 
-        <!-- ======================================================== -->
-        <!-- BUSINESS 2: POULTRY FARM HOUSE SHARED MODULE VIEWS -->
-        <!-- ======================================================== -->
-
-        <!-- 2.1 FARM SHOPS / BUYERS GRID (2-Column Layout) -->
+        <!-- 2.1 FARM SHOPS / BUYERS GRID -->
         <section id="view-farm-shops" class="hidden space-y-4">
-            <!-- Combined Capital + Bank Balance Box -->
             <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-amber-200 space-y-2.5">
                 <div class="flex justify-between items-start gap-2">
                     <div>
@@ -282,7 +271,6 @@
                 </div>
             </div>
 
-            <!-- Farm Production Daily Quick Input Widget -->
             <div class="bg-gradient-to-r from-amber-500 to-orange-600 text-white p-4 rounded-2xl shadow-md space-y-3">
                 <div class="flex justify-between items-center">
                     <div class="flex items-center gap-1.5">
@@ -321,7 +309,6 @@
 
         <!-- 2.2 FARM SHOP / BUYER DETAIL VIEW -->
         <section id="view-farm-shop-detail" class="hidden space-y-4">
-            <!-- Date Selector -->
             <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200 flex flex-col space-y-2">
                 <div class="flex justify-between items-center">
                     <label class="text-xs font-bold text-slate-600 flex items-center gap-1.5">
@@ -332,7 +319,6 @@
                 <input type="date" id="farmDateInput" onchange="loadFarmShopData()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold focus:ring-2 focus:ring-amber-500 outline-none">
             </div>
 
-            <!-- Active Farm Buyer Title -->
             <div class="bg-gradient-to-r from-amber-600 to-orange-700 text-white p-4 rounded-2xl shadow-md flex justify-between items-center">
                 <div>
                     <h2 id="farmDetailShopTitle" class="text-lg font-extrabold">ගණුදෙනුකරු නම</h2>
@@ -344,7 +330,6 @@
                 </div>
             </div>
 
-            <!-- Farm Items List -->
             <div class="space-y-3">
                 <div class="flex justify-between items-center">
                     <h3 class="text-sm font-bold text-slate-700">ෆාම් නිපැයුම් (Poultry Items)</h3>
@@ -354,9 +339,7 @@
             </div>
         </section>
 
-        <!-- ======================================================== -->
         <!-- SHARED ITEMS MANAGEMENT TAB -->
-        <!-- ======================================================== -->
         <section id="view-items" class="hidden space-y-4">
             <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
                 <h2 class="text-sm font-extrabold text-slate-800 mb-3 flex items-center gap-2">
@@ -394,11 +377,8 @@
             </div>
         </section>
 
-        <!-- ======================================================== -->
         <!-- SHARED EXPENSES TRACKER TAB -->
-        <!-- ======================================================== -->
         <section id="view-expenses" class="hidden space-y-4">
-            <!-- Combined Capital & Bank Banner in Expenses -->
             <div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 flex justify-between items-center gap-2">
                 <div>
                     <p class="text-[10px] font-bold uppercase text-slate-500">ඉතිරි Cash/Capital | Bank Balance</p>
@@ -444,8 +424,11 @@
                 <div class="flex justify-between items-center gap-2 border-b pb-2">
                     <h3 class="text-sm font-bold text-slate-800">දෛනික වියදම් සටහන</h3>
                     <div class="flex items-center gap-1.5 flex-wrap justify-end">
-                        <button id="homeExpenseSelectBtn" type="button" onclick="toggleHomeExpenseSelectionMode()" class="hidden bg-amber-500 hover:bg-amber-600 text-white text-[10px] px-2.5 py-1 rounded-lg font-bold shadow-sm transition">
+                        <button id="homeExpenseSelectBtn" type="button" onclick="toggleExpenseGroupSelectionMode('home')" class="hidden bg-amber-500 hover:bg-amber-600 text-white text-[10px] px-2.5 py-1 rounded-lg font-bold shadow-sm transition">
                             <i class="fa-solid fa-house-user mr-1"></i>ගෙදර වියදම් Select
+                        </button>
+                        <button id="otherExpenseSelectBtn" type="button" onclick="toggleExpenseGroupSelectionMode('other')" class="hidden bg-purple-600 hover:bg-purple-700 text-white text-[10px] px-2.5 py-1 rounded-lg font-bold shadow-sm transition">
+                            <i class="fa-solid fa-tags mr-1"></i>Others Select
                         </button>
                         <button id="expensesOrderBtn" onclick="toggleOrderMode('expenses')" class="bg-slate-800 hover:bg-slate-900 text-white text-[10px] px-2.5 py-1 rounded-lg font-bold transition">
                             <i class="fa-solid fa-arrows-up-down-left-right mr-1"></i>Order වෙනස් කරන්න
@@ -453,10 +436,7 @@
                         <span id="dailyExpenseTotalBadge" class="text-xs font-extrabold text-rose-600 bg-rose-50 px-2.5 py-1 rounded-full">Rs. 0.00</span>
                     </div>
                 </div>
-                <p id="homeExpenseHelperBanner" class="hidden text-[11px] bg-amber-50 text-amber-900 border border-amber-200 rounded-xl px-3 py-2 font-semibold">
-                    ගෙදර වියදම් වර්ග මත tap/click කර select කරන්න. අවසන් වූ පසු <strong>Confirm Selection</strong> ඔබන්න (සියලු වියදම් ලැයිස්තුවේම පවතී).
-                </p>
-                <!-- Search Bar for Expense Categories -->
+                <p id="expenseGroupHelperBanner" class="hidden text-[11px] bg-amber-50 text-amber-900 border border-amber-200 rounded-xl px-3 py-2 font-semibold"></p>
                 <div class="relative">
                     <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-xs text-slate-400"></i>
                     <input type="text" id="expenseSearchInput" oninput="filterExpenseCategories(this.value)" placeholder="වියදම් වර්ග සොයන්න (Search expense type)..." class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-8 pr-3 py-1.5 text-xs font-semibold focus:ring-2 focus:ring-rose-500 outline-none">
@@ -465,11 +445,8 @@
             </div>
         </section>
 
-        <!-- ======================================================== -->
-        <!-- SINGLE UNIFIED ADMIN DASHBOARD (COMBINED + SEPARATE + BANK) -->
-        <!-- ======================================================== -->
+        <!-- SINGLE UNIFIED ADMIN DASHBOARD -->
         <section id="view-admin-unified" class="hidden space-y-4">
-            <!-- Period Filter Bar -->
             <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200 space-y-2.5">
                 <div class="flex justify-between items-center">
                     <span class="text-xs font-bold text-slate-600"><i class="fa-solid fa-chart-line text-indigo-600 mr-1"></i> ඒකාබද්ධ වාර්තා කාලය:</span>
@@ -487,7 +464,26 @@
                 </div>
             </div>
 
-            <!-- 1. COMBINED CAPITAL + BANK BALANCE + COMBINED NET PROFIT HERO CARD -->
+            <!-- DATA BACKUP & RESTORE CARD -->
+            <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-indigo-200 flex items-center justify-between gap-2">
+                <div>
+                    <h4 class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
+                        <i class="fa-solid fa-shield-halved text-indigo-600"></i> Data Backup & Restore
+                    </h4>
+                    <p class="text-[10px] text-slate-500">දත්ත නැතිවීම වැළැක්වීමට JSON backup එකක් සුරකින්න.</p>
+                </div>
+                <div class="flex gap-1.5 shrink-0">
+                    <button type="button" onclick="downloadBackupJSON()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold px-2.5 py-2 rounded-xl shadow-sm flex items-center gap-1">
+                        <i class="fa-solid fa-download"></i><span>Backup</span>
+                    </button>
+                    <label class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-[10px] font-bold px-2.5 py-2 rounded-xl border border-slate-300 cursor-pointer flex items-center gap-1">
+                        <i class="fa-solid fa-upload"></i><span>Restore</span>
+                        <input type="file" id="restoreBackupInput" accept="application/json,.json" onchange="handleRestoreBackup(event)" class="hidden">
+                    </label>
+                </div>
+            </div>
+
+            <!-- 1. COMBINED CAPITAL + BANK BALANCE + NET PROFIT -->
             <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-4 rounded-3xl shadow-lg space-y-3 border border-indigo-500/30">
                 <div class="flex justify-between items-start gap-2 border-b border-white/10 pb-3">
                     <div>
@@ -510,7 +506,6 @@
                     </div>
                 </div>
 
-                <!-- Bank Balance Dedicated Highlight Strip -->
                 <div class="bg-sky-950/80 border border-sky-400/30 rounded-2xl p-3 flex justify-between items-center">
                     <div>
                         <p class="text-[10px] font-bold uppercase tracking-wider text-sky-300"><i class="fa-solid fa-building-columns mr-1"></i>Bank Account Balance (බැංකුවට එකතු වූ මුදල)</p>
@@ -534,10 +529,9 @@
                 </div>
             </div>
 
-            <!-- 2. SEPARATE PROFIT / REVENUE / EXPENSES CARDS (FOOD DEALERS VS POULTRY FARM) -->
+            <!-- 2. SEPARATE PROFIT / REVENUE / EXPENSES CARDS -->
             <div class="grid grid-cols-1 gap-3">
-                <!-- Food Dealers Separate Box -->
-                <div class="bg-white p-4 rounded-2xl shadow-sm border-l-4 border-emerald-600 space-y-2">
+                <div class="bg-white p-4 rounded-2xl shadow-sm border-l-4 border-emerald-600 space-y-2.5">
                     <div class="flex justify-between items-center">
                         <div class="flex items-center gap-2">
                             <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs"><i class="fa-solid fa-shop"></i></span>
@@ -559,19 +553,26 @@
                             <strong id="sepDealersExp" class="text-rose-700 font-extrabold">Rs. 0.00</strong>
                         </div>
                     </div>
-                    <div class="grid grid-cols-2 gap-2 text-[11px]">
-                        <div class="bg-amber-50/80 border border-amber-200/70 rounded-xl p-2">
-                            <span class="text-amber-800 block text-[10px] font-bold"><i class="fa-solid fa-house-user mr-1"></i>ගෙදර වියදම් (Home)</span>
-                            <strong id="sepDealersHomeExp" class="text-amber-900 font-extrabold">Rs. 0.00</strong>
-                        </div>
-                        <div class="bg-teal-50/80 border border-teal-200/70 rounded-xl p-2">
-                            <span class="text-teal-800 block text-[10px] font-bold"><i class="fa-solid fa-briefcase mr-1"></i>Business Expenses</span>
-                            <strong id="sepDealersBizExp" class="text-teal-900 font-extrabold">Rs. 0.00</strong>
-                        </div>
+                    <p class="text-[9px] font-bold text-slate-400 uppercase tracking-wide pt-0.5">වියදම් ලැයිස්තුව බැලීමට Box එක මත Tap කරන්න:</p>
+                    <div class="grid grid-cols-3 gap-2 text-[10px]">
+                        <button type="button" onclick="openExpenseBreakdownModal('home')" class="text-left bg-amber-50/90 hover:bg-amber-100 border border-amber-200 rounded-xl p-2 transition active:scale-95">
+                            <span class="text-amber-800 block text-[9px] font-bold leading-tight"><i class="fa-solid fa-house-user mr-1"></i>ගෙදර වියදම්</span>
+                            <strong id="sepDealersHomeExp" class="text-amber-950 font-extrabold block mt-1">Rs. 0.00</strong>
+                            <span class="text-[8px] text-amber-700 font-semibold">බලන්න &rarr;</span>
+                        </button>
+                        <button type="button" onclick="openExpenseBreakdownModal('business')" class="text-left bg-teal-50/90 hover:bg-teal-100 border border-teal-200 rounded-xl p-2 transition active:scale-95">
+                            <span class="text-teal-800 block text-[9px] font-bold leading-tight"><i class="fa-solid fa-briefcase mr-1"></i>Business</span>
+                            <strong id="sepDealersBizExp" class="text-teal-950 font-extrabold block mt-1">Rs. 0.00</strong>
+                            <span class="text-[8px] text-teal-700 font-semibold">බලන්න &rarr;</span>
+                        </button>
+                        <button type="button" onclick="openExpenseBreakdownModal('other')" class="text-left bg-purple-50/90 hover:bg-purple-100 border border-purple-200 rounded-xl p-2 transition active:scale-95">
+                            <span class="text-purple-800 block text-[9px] font-bold leading-tight"><i class="fa-solid fa-tags mr-1"></i>Others</span>
+                            <strong id="sepDealersOtherExp" class="text-purple-950 font-extrabold block mt-1">Rs. 0.00</strong>
+                            <span class="text-[8px] text-purple-700 font-semibold">බලන්න &rarr;</span>
+                        </button>
                     </div>
                 </div>
 
-                <!-- Poultry Farm House Separate Box -->
                 <div class="bg-white p-4 rounded-2xl shadow-sm border-l-4 border-amber-600 space-y-2">
                     <div class="flex justify-between items-center">
                         <div class="flex items-center gap-2">
@@ -608,7 +609,7 @@
                 </div>
             </div>
 
-            <!-- 3. BANK DEPOSITS HISTORY CARD -->
+            <!-- 3. BANK DEPOSITS HISTORY -->
             <div class="bg-white p-4 rounded-2xl shadow-sm border border-sky-200 space-y-2.5">
                 <div class="flex justify-between items-center border-b pb-2">
                     <h4 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
@@ -619,7 +620,7 @@
                 <div id="bankDepositsHistoryList" class="space-y-2 max-h-48 overflow-y-auto"></div>
             </div>
 
-            <!-- 4. COMPARISON CHARTS (SEPARATE + COMBINED) -->
+            <!-- 4. CHARTS -->
             <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
                 <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Food Dealers vs Poultry Farm සංසන්දනය</h4>
                 <div class="h-56 relative">
@@ -637,7 +638,30 @@
 
     </main>
 
-    <!-- MODAL: BANK DEPOSIT (ADD MONEY TO BANK -> DEDUCT FROM AVAILABLE CAPITAL) -->
+    <!-- MODAL: EXPENSE GROUP BREAKDOWN -->
+    <div id="expenseBreakdownModal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl p-4 space-y-3 max-h-[82vh] flex flex-col">
+            <div class="flex justify-between items-start border-b pb-2.5">
+                <div>
+                    <h3 id="expenseBreakdownTitle" class="text-sm font-black text-slate-800 flex items-center gap-1.5"></h3>
+                    <p id="expenseBreakdownPeriod" class="text-[10px] font-semibold text-slate-500 mt-0.5"></p>
+                </div>
+                <button onclick="closeExpenseBreakdownModal()" class="text-slate-400 hover:text-slate-700 p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div id="expenseBreakdownTotalBox" class="rounded-2xl p-3 flex justify-between items-center border">
+                <span class="text-xs font-bold text-slate-700">මුළු එකතුව (Total)</span>
+                <span id="expenseBreakdownTotal" class="text-base font-black text-slate-900">Rs. 0.00</span>
+            </div>
+            <div id="expenseBreakdownList" class="space-y-2 overflow-y-auto flex-1 pr-0.5"></div>
+            <button type="button" onclick="closeExpenseBreakdownModal()" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-2.5 rounded-xl text-xs">
+                වසන්න (Close)
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL: BANK DEPOSIT -->
     <div id="bankDepositModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white w-full max-w-xs rounded-2xl shadow-2xl p-4 space-y-3">
             <div class="flex justify-between items-center border-b pb-2">
@@ -668,7 +692,7 @@
         </div>
     </div>
 
-    <!-- MODAL: SET / ADD COMBINED BUSINESS CAPITAL -->
+    <!-- MODAL: CAPITAL -->
     <div id="capitalModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white w-full max-w-xs rounded-2xl shadow-2xl p-4 space-y-3">
             <div class="flex justify-between items-center border-b pb-2">
@@ -699,7 +723,7 @@
         </div>
     </div>
 
-    <!-- MODAL: ADD SHOP / FARM BUYER MODAL -->
+    <!-- MODAL: ADD SHOP -->
     <div id="addShopModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white w-full max-w-xs rounded-2xl shadow-2xl p-4 space-y-3">
             <div class="flex justify-between items-center border-b pb-2">
@@ -763,7 +787,7 @@
         </div>
     </nav>
 
-    <!-- FIREBASE CLOUD FIRESTORE + ADMIN EMAIL/PASSWORD AUTH -->
+    <!-- FIREBASE CLOUD FIRESTORE -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -786,6 +810,7 @@
         const ADMIN_EMAIL = 'priyankarafarms@gmail.com';
         let firebaseUser = null;
         let listenersStarted = false;
+        let ignoreSnapshotUntil = 0;
 
         function showLoginGate(show) {
             const gate = document.getElementById('adminLoginGate');
@@ -810,7 +835,7 @@
                 await signInWithEmailAndPassword(auth, cleanEmail, password);
             } catch (error) {
                 let message = 'Login අසාර්ථකයි. Email සහ Password පරීක්ෂා කරන්න.';
-                if (error.code === 'auth/user-not-found' || error.code === 'auth/invalid-credential') message = 'Account එක නොමැත හෝ Password එක වැරදියි. Firebase Console තුළ Admin account එක සාදන්න/පරීක්ෂා කරන්න.';
+                if (error.code === 'auth/user-not-found' || error.code === 'auth/invalid-credential') message = 'Account එක නොමැත හෝ Password එක වැරදියි.';
                 else if (error.code === 'auth/too-many-requests') message = 'උත්සාහයන් වැඩියි. පසුව නැවත උත්සාහ කරන්න.';
                 else if (error.code === 'auth/network-request-failed') message = 'Internet connection එක පරීක්ෂා කරන්න.';
                 showLoginError(message);
@@ -858,10 +883,29 @@
             const dealersDocRef = doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'food_dealers', 'state');
             const farmDocRef = doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'poultry_farm', 'state');
             onSnapshot(dealersDocRef, (snap) => {
-                if (snap.exists()) { window.db.dealers = snap.data(); window.ensureSchemaIntegrity(); window.saveLocalOnly(); window.refreshCurrentView(); }
-                else window.saveCloudDatabase();
+                if (snap.metadata && snap.metadata.hasPendingWrites) return;
+                if (Date.now() < ignoreSnapshotUntil) return;
+                if (snap.exists()) {
+                    const cloudDealers = snap.data();
+                    const prevHome = Array.isArray(window.db.dealers?.homeExpenseCategories) ? window.db.dealers.homeExpenseCategories : [];
+                    const prevOther = Array.isArray(window.db.dealers?.otherExpenseCategories) ? window.db.dealers.otherExpenseCategories : [];
+                    if (!Array.isArray(cloudDealers.homeExpenseCategories)) {
+                        cloudDealers.homeExpenseCategories = prevHome;
+                    }
+                    if (!Array.isArray(cloudDealers.otherExpenseCategories)) {
+                        cloudDealers.otherExpenseCategories = prevOther;
+                    }
+                    window.db.dealers = cloudDealers;
+                    window.ensureSchemaIntegrity();
+                    window.saveLocalOnly();
+                    window.refreshCurrentView();
+                } else {
+                    window.saveCloudDatabase();
+                }
             }, (error) => { console.error('Food Dealers Firestore error:', error); updateCloudStatus('offline', 'Cloud Rules Error'); });
             onSnapshot(farmDocRef, (snap) => {
+                if (snap.metadata && snap.metadata.hasPendingWrites) return;
+                if (Date.now() < ignoreSnapshotUntil) return;
                 if (snap.exists()) { window.db.farm = snap.data(); window.ensureSchemaIntegrity(); window.saveLocalOnly(); window.refreshCurrentView(); }
                 else window.saveCloudDatabase();
             }, (error) => { console.error('Farm Firestore error:', error); updateCloudStatus('offline', 'Cloud Rules Error'); });
@@ -869,14 +913,27 @@
 
         window.saveCloudDatabase = async function() {
             window.saveLocalOnly();
-            if (!firebaseUser) return;
+            ignoreSnapshotUntil = Date.now() + 5000;
+            if (!firebaseUser) return true;
             try {
+                updateCloudStatus('online', 'Saving...');
                 const dealersDocRef = doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'food_dealers', 'state');
                 const farmDocRef = doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'poultry_farm', 'state');
-                await Promise.all([setDoc(dealersDocRef, window.db.dealers), setDoc(farmDocRef, window.db.farm)]);
+                const dealersPayload = {
+                    ...window.db.dealers,
+                    homeExpenseCategories: Array.isArray(window.db.dealers.homeExpenseCategories) ? [...window.db.dealers.homeExpenseCategories] : [],
+                    otherExpenseCategories: Array.isArray(window.db.dealers.otherExpenseCategories) ? [...window.db.dealers.otherExpenseCategories] : []
+                };
+                await Promise.all([
+                    setDoc(dealersDocRef, dealersPayload, { merge: true }),
+                    setDoc(farmDocRef, window.db.farm, { merge: true })
+                ]);
+                updateCloudStatus('online', 'Cloud Saved');
+                return true;
             } catch (error) {
                 console.warn('Cloud save error:', error);
                 updateCloudStatus('offline', 'Save Failed');
+                return false;
             }
         };
     </script>
@@ -888,6 +945,7 @@
                 capital: 0,
                 bankDeposits: [],
                 homeExpenseCategories: [],
+                otherExpenseCategories: [],
                 shops: [
                     { id: 'dshop_1', name: 'සුපිරි වෙළඳසැල (City Mart)' },
                     { id: 'dshop_2', name: 'තේ කඩේ (Tea Center)' },
@@ -931,12 +989,23 @@
         let expenseSearchQuery = '';
         let unifiedAdminPeriod = 'monthly';
         let orderEditing = { shops: false, expenses: false };
-        let homeExpenseSelecting = false;
-        let draftHomeExpenseSet = new Set();
+        let expenseGroupSelecting = null;
+        let draftExpenseGroupSet = new Set();
         let draggedIndex = null;
+        let toastTimer = null;
 
         let unifiedComparisonChart = null;
         let unifiedDoughnutChart = null;
+
+        function showToast(msg) {
+            const toast = document.getElementById('appToast');
+            const text = document.getElementById('appToastText');
+            if (!toast || !text) return;
+            text.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+        }
 
         window.onload = function() {
             loadLocalDatabase();
@@ -953,6 +1022,7 @@
             if (!Array.isArray(window.db.dealers.bankDeposits)) window.db.dealers.bankDeposits = [];
             if (!Array.isArray(window.db.farm.bankDeposits)) window.db.farm.bankDeposits = [];
             if (!Array.isArray(window.db.dealers.homeExpenseCategories)) window.db.dealers.homeExpenseCategories = [];
+            if (!Array.isArray(window.db.dealers.otherExpenseCategories)) window.db.dealers.otherExpenseCategories = [];
             if (!Array.isArray(window.db.dealers.expenseCategories)) window.db.dealers.expenseCategories = [];
             if (!window.db.dealers.dailyExpenses) window.db.dealers.dailyExpenses = {};
         };
@@ -978,91 +1048,160 @@
 
         function triggerSave() {
             if (window.saveCloudDatabase) {
-                window.saveCloudDatabase();
-            } else {
-                window.saveLocalOnly();
+                return window.saveCloudDatabase();
             }
+            window.saveLocalOnly();
+            return Promise.resolve(true);
         }
 
-        // FOOD DEALERS HOME VS BUSINESS EXPENSE HELPERS
-        function isDealersHomeCategory(cat) {
+        // JSON BACKUP & RESTORE
+        function downloadBackupJSON() {
+            const payload = JSON.stringify(window.db, null, 2);
+            const blob = new Blob([payload], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `business-backup-${getTodayISO()}.json`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast('Backup JSON ගොනුව Download විය!');
+        }
+
+        function handleRestoreBackup(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async () => {
+                try {
+                    const parsed = JSON.parse(String(reader.result || '{}'));
+                    if (!parsed.dealers || !parsed.farm) {
+                        showToast('වැරදි Backup ගොනුවක්! (dealers / farm නැත)');
+                        return;
+                    }
+                    if (!confirm('මෙම Backup ගොනුවෙන් දැනට ඇති සියලුම දත්ත Replace කරන්නද?')) return;
+                    window.db = parsed;
+                    window.ensureSchemaIntegrity();
+                    const ok = await triggerSave();
+                    window.refreshCurrentView();
+                    showToast(ok ? 'Backup සාර්ථකව Restore කර Cloud Save විය!' : 'Local Restore විය (Cloud Save Failed).');
+                } catch (err) {
+                    showToast('Backup ගොනුව කියවීමට නොහැකි විය.');
+                } finally {
+                    event.target.value = '';
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // FOOD DEALERS EXPENSE GROUP HELPERS
+        function getDealersExpenseGroup(cat) {
             const homeList = (window.db.dealers && window.db.dealers.homeExpenseCategories) || [];
-            return homeList.includes(cat);
+            const otherList = (window.db.dealers && window.db.dealers.otherExpenseCategories) || [];
+            if (homeList.includes(cat)) return 'home';
+            if (otherList.includes(cat)) return 'other';
+            return 'business';
         }
 
         function splitDealersDayExpenses(dayExpensesObj) {
-            let homeExp = 0;
-            let bizExp = 0;
+            let homeExp = 0, bizExp = 0, otherExp = 0;
             const entries = dayExpensesObj || {};
             Object.keys(entries).forEach(cat => {
                 const amt = Number(entries[cat] || 0);
-                if (isDealersHomeCategory(cat)) {
-                    homeExp += amt;
-                } else {
-                    bizExp += amt;
-                }
+                const group = getDealersExpenseGroup(cat);
+                if (group === 'home') homeExp += amt;
+                else if (group === 'other') otherExp += amt;
+                else bizExp += amt;
             });
-            return {
-                homeExp,
-                bizExp,
-                totalExp: homeExp + bizExp
-            };
+            return { homeExp, bizExp, otherExp, totalExp: homeExp + bizExp + otherExp };
         }
 
-        function updateHomeExpenseButtonUI() {
-            const btn = document.getElementById('homeExpenseSelectBtn');
-            const banner = document.getElementById('homeExpenseHelperBanner');
-            if (!btn || !banner) return;
+        function updateExpenseGroupButtonsUI() {
+            const homeBtn = document.getElementById('homeExpenseSelectBtn');
+            const otherBtn = document.getElementById('otherExpenseSelectBtn');
+            const banner = document.getElementById('expenseGroupHelperBanner');
+            if (!homeBtn || !otherBtn || !banner) return;
 
             if (activeBusiness !== 'dealers') {
-                btn.classList.add('hidden');
+                homeBtn.classList.add('hidden');
+                otherBtn.classList.add('hidden');
                 banner.classList.add('hidden');
                 return;
             }
 
-            btn.classList.remove('hidden');
-            if (homeExpenseSelecting) {
-                btn.className = "bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] px-2.5 py-1 rounded-lg font-extrabold shadow-sm transition";
-                btn.innerHTML = `<i class="fa-solid fa-check mr-1"></i>Confirm Selection`;
+            homeBtn.classList.remove('hidden');
+            otherBtn.classList.remove('hidden');
+
+            if (expenseGroupSelecting === 'home') {
+                homeBtn.className = "bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] px-2.5 py-1 rounded-lg font-extrabold shadow-sm transition";
+                homeBtn.innerHTML = `<i class="fa-solid fa-check mr-1"></i>Confirm Selection`;
+                otherBtn.className = "bg-slate-300 text-slate-500 text-[10px] px-2.5 py-1 rounded-lg font-bold cursor-not-allowed";
+                otherBtn.disabled = true;
+                homeBtn.disabled = false;
+                banner.className = "text-[11px] bg-amber-50 text-amber-900 border border-amber-200 rounded-xl px-3 py-2 font-semibold";
+                banner.innerHTML = `<strong>ගෙදර වියදම්</strong> වර්ග මත tap/click කර select කරන්න. අවසන් වූ පසු <strong>Confirm Selection</strong> ඔබන්න.`;
+                banner.classList.remove('hidden');
+            } else if (expenseGroupSelecting === 'other') {
+                otherBtn.className = "bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] px-2.5 py-1 rounded-lg font-extrabold shadow-sm transition";
+                otherBtn.innerHTML = `<i class="fa-solid fa-check mr-1"></i>Confirm Selection`;
+                homeBtn.className = "bg-slate-300 text-slate-500 text-[10px] px-2.5 py-1 rounded-lg font-bold cursor-not-allowed";
+                homeBtn.disabled = true;
+                otherBtn.disabled = false;
+                banner.className = "text-[11px] bg-purple-50 text-purple-900 border border-purple-200 rounded-xl px-3 py-2 font-semibold";
+                banner.innerHTML = `<strong>Others (වෙනත් වියදම්)</strong> වර්ග මත tap/click කර select කරන්න. අවසන් වූ පසු <strong>Confirm Selection</strong> ඔබන්න.`;
                 banner.classList.remove('hidden');
             } else {
-                btn.className = "bg-amber-500 hover:bg-amber-600 text-white text-[10px] px-2.5 py-1 rounded-lg font-bold shadow-sm transition";
-                btn.innerHTML = `<i class="fa-solid fa-house-user mr-1"></i>ගෙදර වියදම් Select`;
+                homeBtn.disabled = false;
+                otherBtn.disabled = false;
+                homeBtn.className = "bg-amber-500 hover:bg-amber-600 text-white text-[10px] px-2.5 py-1 rounded-lg font-bold shadow-sm transition";
+                homeBtn.innerHTML = `<i class="fa-solid fa-house-user mr-1"></i>ගෙදර වියදම් Select`;
+                otherBtn.className = "bg-purple-600 hover:bg-purple-700 text-white text-[10px] px-2.5 py-1 rounded-lg font-bold shadow-sm transition";
+                otherBtn.innerHTML = `<i class="fa-solid fa-tags mr-1"></i>Others Select`;
                 banner.classList.add('hidden');
             }
         }
 
-        function toggleHomeExpenseSelectionMode() {
+        async function toggleExpenseGroupSelectionMode(group) {
             if (activeBusiness !== 'dealers') return;
-            if (!homeExpenseSelecting) {
-                homeExpenseSelecting = true;
+            if (!expenseGroupSelecting) {
+                expenseGroupSelecting = group;
                 orderEditing.expenses = false;
                 updateOrderButtonsUI();
-                draftHomeExpenseSet = new Set(window.db.dealers.homeExpenseCategories || []);
-                updateHomeExpenseButtonUI();
+                const sourceList = group === 'home'
+                    ? (window.db.dealers.homeExpenseCategories || [])
+                    : (window.db.dealers.otherExpenseCategories || []);
+                draftExpenseGroupSet = new Set(sourceList);
+                updateExpenseGroupButtonsUI();
                 loadDailyExpenses();
-            } else {
-                window.db.dealers.homeExpenseCategories = Array.from(draftHomeExpenseSet);
-                homeExpenseSelecting = false;
-                triggerSave();
-                updateHomeExpenseButtonUI();
+            } else if (expenseGroupSelecting === group) {
+                const selected = Array.from(draftExpenseGroupSet);
+                if (group === 'home') {
+                    window.db.dealers.homeExpenseCategories = selected;
+                    window.db.dealers.otherExpenseCategories = (window.db.dealers.otherExpenseCategories || []).filter(c => !draftExpenseGroupSet.has(c));
+                } else {
+                    window.db.dealers.otherExpenseCategories = selected;
+                    window.db.dealers.homeExpenseCategories = (window.db.dealers.homeExpenseCategories || []).filter(c => !draftExpenseGroupSet.has(c));
+                }
+                expenseGroupSelecting = null;
+                const saved = await triggerSave();
+                updateExpenseGroupButtonsUI();
                 loadDailyExpenses();
                 updateCapitalDisplays('dealers');
-                alert('ගෙදර වියදම් වර්ග ස්ථිරව තෝරා සුරැකුණි. ලැයිස්තුවේ සියල්ල එකට පවතින අතර Admin එකට වෙනම යයි!');
+                showToast(saved
+                    ? (group === 'home' ? 'ගෙදර වියදම් Database එකේ save විය!' : 'Others වියදම් Database එකේ save විය!')
+                    : 'Cloud save error! Internet/Firestore rules පරීක්ෂා කරන්න.');
             }
         }
 
-        function toggleDraftHomeExpenseCategory(cat) {
-            if (!homeExpenseSelecting) return;
-            if (draftHomeExpenseSet.has(cat)) {
-                draftHomeExpenseSet.delete(cat);
-            } else {
-                draftHomeExpenseSet.add(cat);
-            }
+        function toggleDraftExpenseGroupCategory(cat) {
+            if (!expenseGroupSelecting) return;
+            if (draftExpenseGroupSet.has(cat)) draftExpenseGroupSet.delete(cat);
+            else draftExpenseGroupSet.add(cat);
             loadDailyExpenses();
         }
 
-        // UNIFIED CAPITAL + BANK DEPOSIT + PROFIT CALCULATIONS
+        // CAPITAL + BANK + PROFIT
         function getAllTimeRevenue(biz) {
             let rev = 0;
             const dailySales = (window.db[biz] && window.db[biz].dailySales) || {};
@@ -1086,9 +1225,7 @@
             let exp = 0;
             const dailyExpenses = (window.db[biz] && window.db[biz].dailyExpenses) || {};
             Object.keys(dailyExpenses).forEach(date => {
-                Object.values(dailyExpenses[date] || {}).forEach(c => {
-                    exp += Number(c || 0);
-                });
+                Object.values(dailyExpenses[date] || {}).forEach(c => { exp += Number(c || 0); });
             });
             return exp;
         }
@@ -1109,27 +1246,11 @@
         }
 
         function getCombinedCapitalSummary() {
-            const dealersBase = Number((window.db.dealers && window.db.dealers.capital) || 0);
-            const farmBase = Number((window.db.farm && window.db.farm.capital) || 0);
-            const baseCapital = dealersBase + farmBase;
-
-            const dealersRev = getAllTimeRevenue('dealers');
-            const farmRev = getAllTimeRevenue('farm');
-            const totalRevenue = dealersRev + farmRev;
-
-            const dealersExp = getAllTimeExpenses('dealers');
-            const farmExp = getAllTimeExpenses('farm');
-            const totalExpenses = dealersExp + farmExp;
-
+            const baseCapital = Number(window.db.dealers?.capital || 0) + Number(window.db.farm?.capital || 0);
+            const totalRevenue = getAllTimeRevenue('dealers') + getAllTimeRevenue('farm');
+            const totalExpenses = getAllTimeExpenses('dealers') + getAllTimeExpenses('farm');
             const bankBalance = getTotalBankDeposits();
-            const availableCapital = baseCapital + totalRevenue - totalExpenses - bankBalance;
-            return {
-                baseCapital,
-                totalRevenue,
-                totalExpenses,
-                bankBalance,
-                availableCapital
-            };
+            return { baseCapital, totalRevenue, totalExpenses, bankBalance, availableCapital: baseCapital + totalRevenue - totalExpenses - bankBalance };
         }
 
         function updateCapitalDisplays(biz) {
@@ -1137,32 +1258,20 @@
             const targetBiz = biz || activeBusiness;
 
             if (targetBiz === 'dealers') {
-                const availEl = document.getElementById('dealersAvailableCapitalDisplay');
-                const baseEl = document.getElementById('dealersBaseCapitalDisplay');
-                const spentEl = document.getElementById('dealersSpentCapitalDisplay');
-                const bankEl = document.getElementById('dealersBankBalanceDisplay');
-                if (availEl) availEl.innerText = `Rs. ${availableCapital.toFixed(2)}`;
-                if (baseEl) baseEl.innerText = `Rs. ${baseCapital.toFixed(2)}`;
-                if (spentEl) spentEl.innerText = `Rs. ${totalExpenses.toFixed(2)}`;
-                if (bankEl) bankEl.innerText = `Rs. ${bankBalance.toFixed(2)}`;
+                document.getElementById('dealersAvailableCapitalDisplay').innerText = `Rs. ${availableCapital.toFixed(2)}`;
+                document.getElementById('dealersBaseCapitalDisplay').innerText = `Rs. ${baseCapital.toFixed(2)}`;
+                document.getElementById('dealersSpentCapitalDisplay').innerText = `Rs. ${totalExpenses.toFixed(2)}`;
+                document.getElementById('dealersBankBalanceDisplay').innerText = `Rs. ${bankBalance.toFixed(2)}`;
             } else if (targetBiz === 'farm') {
-                const availEl = document.getElementById('farmAvailableCapitalDisplay');
-                const baseEl = document.getElementById('farmBaseCapitalDisplay');
-                const spentEl = document.getElementById('farmSpentCapitalDisplay');
-                const bankEl = document.getElementById('farmBankBalanceDisplay');
-                if (availEl) availEl.innerText = `Rs. ${availableCapital.toFixed(2)}`;
-                if (baseEl) baseEl.innerText = `Rs. ${baseCapital.toFixed(2)}`;
-                if (spentEl) spentEl.innerText = `Rs. ${totalExpenses.toFixed(2)}`;
-                if (bankEl) bankEl.innerText = `Rs. ${bankBalance.toFixed(2)}`;
+                document.getElementById('farmAvailableCapitalDisplay').innerText = `Rs. ${availableCapital.toFixed(2)}`;
+                document.getElementById('farmBaseCapitalDisplay').innerText = `Rs. ${baseCapital.toFixed(2)}`;
+                document.getElementById('farmSpentCapitalDisplay').innerText = `Rs. ${totalExpenses.toFixed(2)}`;
+                document.getElementById('farmBankBalanceDisplay').innerText = `Rs. ${bankBalance.toFixed(2)}`;
             }
-
-            const expAvailEl = document.getElementById('expensesAvailableCapitalDisplay');
-            const expBankEl = document.getElementById('expensesBankBalanceDisplay');
-            if (expAvailEl) expAvailEl.innerText = `Rs. ${availableCapital.toFixed(2)}`;
-            if (expBankEl) expBankEl.innerText = `Rs. ${bankBalance.toFixed(2)}`;
+            document.getElementById('expensesAvailableCapitalDisplay').innerText = `Rs. ${availableCapital.toFixed(2)}`;
+            document.getElementById('expensesBankBalanceDisplay').innerText = `Rs. ${bankBalance.toFixed(2)}`;
         }
 
-        // BANK DEPOSIT MODAL HANDLERS
         function openBankDepositModal() {
             document.getElementById('bankDepositAmountInput').value = '';
             document.getElementById('bankDepositDateInput').value = getTodayISO();
@@ -1170,30 +1279,22 @@
             document.getElementById('bankDepositModal').classList.remove('hidden');
             document.getElementById('bankDepositAmountInput').focus();
         }
-
-        function closeBankDepositModal() {
-            document.getElementById('bankDepositModal').classList.add('hidden');
-        }
-
+        function closeBankDepositModal() { document.getElementById('bankDepositModal').classList.add('hidden'); }
         function handleSaveBankDeposit(e) {
             e.preventDefault();
             const amount = parseFloat(document.getElementById('bankDepositAmountInput').value);
             const date = document.getElementById('bankDepositDateInput').value || getTodayISO();
             const note = document.getElementById('bankDepositNoteInput').value.trim();
-
             if (isNaN(amount) || amount <= 0) return;
 
             const targetStore = activeBusiness === 'farm' ? window.db.farm : window.db.dealers;
             if (!Array.isArray(targetStore.bankDeposits)) targetStore.bankDeposits = [];
-
             targetStore.bankDeposits.push({
                 id: 'bank_' + Date.now(),
-                amount: amount,
-                date: date,
+                amount, date,
                 note: note || (activeBusiness === 'farm' ? 'Poultry Farm Deposit' : 'Food Dealers Deposit'),
                 biz: activeBusiness || 'dealers'
             });
-
             triggerSave();
             closeBankDepositModal();
             updateCapitalDisplays(activeBusiness);
@@ -1201,62 +1302,40 @@
         }
 
         function deleteBankDeposit(depositId, biz) {
-            if (!confirm('මෙම බැංකු තැන්පතු සටහන ඉවත් කිරීමට අවශ්‍යද?')) return;
+            if (!confirm('මෙම බැංකු තැන්පතු සටහන ඉවත් කිරීමට විශ්වාසද?')) return;
             const targetBiz = biz === 'farm' ? 'farm' : 'dealers';
             window.db[targetBiz].bankDeposits = (window.db[targetBiz].bankDeposits || []).filter(d => d.id !== depositId);
             triggerSave();
             updateCapitalDisplays(activeBusiness);
             window.refreshCurrentView();
+            showToast('බැංකු තැන්පතු සටහන ඉවත් කරන ලදී.');
         }
 
         function openCapitalModal() {
-            const titleEl = document.getElementById('capitalModalTitle');
-            const inputEl = document.getElementById('capitalAmountInput');
-            titleEl.innerText = 'Combined Business Capital (දෙකටම)';
-            inputEl.value = '';
+            document.getElementById('capitalModalTitle').innerText = 'Combined Business Capital (දෙකටම)';
+            document.getElementById('capitalAmountInput').value = '';
             const addRadio = document.querySelector('input[name="capitalMode"][value="add"]');
             if (addRadio) addRadio.checked = true;
             document.getElementById('capitalModal').classList.remove('hidden');
-            inputEl.focus();
+            document.getElementById('capitalAmountInput').focus();
         }
-
-        function closeCapitalModal() {
-            document.getElementById('capitalModal').classList.add('hidden');
-        }
-
+        function closeCapitalModal() { document.getElementById('capitalModal').classList.add('hidden'); }
         function handleSaveCapital(e) {
             e.preventDefault();
             const rawVal = parseFloat(document.getElementById('capitalAmountInput').value);
             if (isNaN(rawVal) || rawVal < 0) return;
-
-            const modeEl = document.querySelector('input[name="capitalMode"]:checked');
-            const mode = modeEl ? modeEl.value : 'add';
-            const dealersCap = Number(window.db.dealers.capital || 0);
-            const farmCap = Number(window.db.farm.capital || 0);
-            const currentCombined = dealersCap + farmCap;
-
-            if (mode === 'set') {
-                window.db.dealers.capital = rawVal;
-                window.db.farm.capital = 0;
-            } else {
-                window.db.dealers.capital = currentCombined + rawVal;
-                window.db.farm.capital = 0;
-            }
-
+            const mode = document.querySelector('input[name="capitalMode"]:checked')?.value || 'add';
+            const currentCombined = Number(window.db.dealers.capital || 0) + Number(window.db.farm.capital || 0);
+            window.db.dealers.capital = mode === 'set' ? rawVal : currentCombined + rawVal;
+            window.db.farm.capital = 0;
             triggerSave();
             closeCapitalModal();
             updateCapitalDisplays(activeBusiness);
             window.refreshCurrentView();
         }
 
-        function getTodayISO() {
-            return new Date().toISOString().split('T')[0];
-        }
-
-        function getTodayMonthISO() {
-            return new Date().toISOString().slice(0, 7);
-        }
-
+        function getTodayISO() { return new Date().toISOString().split('T')[0]; }
+        function getTodayMonthISO() { return new Date().toISOString().slice(0, 7); }
         function getTodayWeekISO() {
             const d = new Date();
             d.setHours(0, 0, 0, 0);
@@ -1268,33 +1347,22 @@
 
         function initDateFields() {
             const today = getTodayISO();
-            const month = getTodayMonthISO();
-            const week = getTodayWeekISO();
             document.getElementById('dealersDateInput').value = today;
             document.getElementById('farmDateInput').value = today;
             document.getElementById('farmProductionDateInput').value = today;
             document.getElementById('expenseDateInput').value = today;
             document.getElementById('bankDepositDateInput').value = today;
-            document.getElementById('adminUnifiedMonthPicker').value = month;
-            document.getElementById('adminUnifiedWeekPicker').value = week;
+            document.getElementById('adminUnifiedMonthPicker').value = getTodayMonthISO();
+            document.getElementById('adminUnifiedWeekPicker').value = getTodayWeekISO();
             document.getElementById('adminUnifiedDayPicker').value = today;
         }
 
         function setTodayDate(biz) {
             const today = getTodayISO();
-            if (biz === 'dealers') {
-                document.getElementById('dealersDateInput').value = today;
-                loadDealersShopData();
-            } else {
-                document.getElementById('farmDateInput').value = today;
-                loadFarmShopData();
-            }
+            if (biz === 'dealers') { document.getElementById('dealersDateInput').value = today; loadDealersShopData(); }
+            else { document.getElementById('farmDateInput').value = today; loadFarmShopData(); }
         }
-
-        function setExpenseTodayDate() {
-            document.getElementById('expenseDateInput').value = getTodayISO();
-            loadDailyExpenses();
-        }
+        function setExpenseTodayDate() { document.getElementById('expenseDateInput').value = getTodayISO(); loadDailyExpenses(); }
 
         window.refreshCurrentView = function() {
             if (!activeBusiness) return;
@@ -1305,73 +1373,49 @@
             } else if (activeTab === 'shop-detail') {
                 if (activeBusiness === 'dealers') loadDealersShopData();
                 else loadFarmShopData();
-            } else if (activeTab === 'items') {
-                renderItemsTab();
-            } else if (activeTab === 'expenses') {
-                loadDailyExpenses();
-            } else if (activeTab === 'admin') {
-                renderUnifiedAdminDashboard();
-            }
+            } else if (activeTab === 'items') renderItemsTab();
+            else if (activeTab === 'expenses') loadDailyExpenses();
+            else if (activeTab === 'admin') renderUnifiedAdminDashboard();
         };
 
-        // ORDER CHANGE & STABILIZE TOGGLE + DRAG AND DROP
+        // ORDER & DRAG-DROP
         function updateOrderButtonsUI() {
             const shopBtn = document.getElementById(activeBusiness === 'farm' ? 'farmOrderBtn' : 'dealersOrderBtn');
             const expBtn = document.getElementById('expensesOrderBtn');
-
-            if (shopBtn) {
-                if (orderEditing.shops) {
-                    shopBtn.className = "bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] px-2.5 py-1 rounded-lg font-bold shadow-sm transition";
-                    shopBtn.innerHTML = `<i class="fa-solid fa-check-double mr-1"></i>Order Stable කරන්න`;
-                } else {
-                    shopBtn.className = "bg-slate-800 hover:bg-slate-900 text-white text-[10px] px-2.5 py-1 rounded-lg font-bold shadow-sm transition";
-                    shopBtn.innerHTML = `<i class="fa-solid fa-arrows-up-down-left-right mr-1"></i>Order වෙනස් කරන්න`;
-                }
-            }
-
-            if (expBtn) {
-                if (orderEditing.expenses) {
-                    expBtn.className = "bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] px-2.5 py-1 rounded-lg font-bold shadow-sm transition";
-                    expBtn.innerHTML = `<i class="fa-solid fa-check-double mr-1"></i>Order Stable කරන්න`;
-                } else {
-                    expBtn.className = "bg-slate-800 hover:bg-slate-900 text-white text-[10px] px-2.5 py-1 rounded-lg font-bold transition";
-                    expBtn.innerHTML = `<i class="fa-solid fa-arrows-up-down-left-right mr-1"></i>Order වෙනස් කරන්න`;
-                }
-            }
+            if (shopBtn) shopBtn.innerHTML = orderEditing.shops
+                ? `<i class="fa-solid fa-check-double mr-1"></i>Order Stable`
+                : `<i class="fa-solid fa-arrows-up-down-left-right mr-1"></i>Order වෙනස් කරන්න`;
+            if (expBtn) expBtn.innerHTML = orderEditing.expenses
+                ? `<i class="fa-solid fa-check-double mr-1"></i>Order Stable`
+                : `<i class="fa-solid fa-arrows-up-down-left-right mr-1"></i>Order වෙනස් කරන්න`;
         }
 
         function toggleOrderMode(type) {
             if (!orderEditing[type]) {
                 orderEditing[type] = true;
                 if (type === 'expenses') {
-                    homeExpenseSelecting = false;
-                    updateHomeExpenseButtonUI();
+                    expenseGroupSelecting = null;
+                    updateExpenseGroupButtonsUI();
                 }
                 updateOrderButtonsUI();
-                if (type === 'shops') {
-                    if (activeBusiness === 'dealers') renderDealersShopsGrid();
-                    else renderFarmShopsGrid();
-                } else if (type === 'expenses') {
-                    loadDailyExpenses();
-                }
+                if (type === 'shops') activeBusiness === 'dealers' ? renderDealersShopsGrid() : renderFarmShopsGrid();
+                else loadDailyExpenses();
             } else {
                 orderEditing[type] = false;
                 triggerSave();
                 updateOrderButtonsUI();
                 if (type === 'shops') {
-                    if (activeBusiness === 'dealers') renderDealersShopsGrid();
-                    else renderFarmShopsGrid();
-                    alert('කඩවල් වල order එක ස්ථිරව සුරැකුණි (Order Stabilized)!');
-                } else if (type === 'expenses') {
+                    activeBusiness === 'dealers' ? renderDealersShopsGrid() : renderFarmShopsGrid();
+                    showToast('කඩවල් වල order එක ස්ථිරව සුරැකුණි!');
+                } else {
                     loadDailyExpenses();
-                    alert('දෛනික වියදම් වර්ග වල order එක ස්ථිරව සුරැකුණි (Order Stabilized)!');
+                    showToast('දෛනික වියදම් වර්ග වල order එක ස්ථිරව සුරැකුණි!');
                 }
             }
         }
 
         function reorderArrayItems(arr, fromIdx, toIdx) {
-            if (!Array.isArray(arr) || fromIdx === toIdx) return;
-            if (fromIdx < 0 || fromIdx >= arr.length || toIdx < 0 || toIdx >= arr.length) return;
+            if (!Array.isArray(arr) || fromIdx === toIdx || fromIdx < 0 || fromIdx >= arr.length || toIdx < 0 || toIdx >= arr.length) return;
             const [moved] = arr.splice(fromIdx, 1);
             arr.splice(toIdx, 0, moved);
         }
@@ -1384,21 +1428,10 @@
             el.addEventListener('dragstart', (e) => {
                 draggedIndex = index;
                 el.classList.add('dragging-item');
-                if (e.dataTransfer) {
-                    e.dataTransfer.effectAllowed = 'move';
-                    e.dataTransfer.setData('text/plain', String(index));
-                }
+                if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(index)); }
             });
-
-            el.addEventListener('dragover', (e) => {
-                e.preventDefault();
-                el.classList.add('drag-over-target');
-            });
-
-            el.addEventListener('dragleave', () => {
-                el.classList.remove('drag-over-target');
-            });
-
+            el.addEventListener('dragover', (e) => { e.preventDefault(); el.classList.add('drag-over-target'); });
+            el.addEventListener('dragleave', () => el.classList.remove('drag-over-target'));
             el.addEventListener('drop', (e) => {
                 e.preventDefault();
                 el.classList.remove('drag-over-target');
@@ -1406,8 +1439,7 @@
                 if (fromIdx >= 0 && fromIdx !== index) {
                     if (type === 'shops') {
                         reorderArrayItems(window.db[activeBusiness].shops, fromIdx, index);
-                        if (activeBusiness === 'dealers') renderDealersShopsGrid();
-                        else renderFarmShopsGrid();
+                        activeBusiness === 'dealers' ? renderDealersShopsGrid() : renderFarmShopsGrid();
                     } else if (type === 'expenses') {
                         reorderArrayItems(window.db[activeBusiness].expenseCategories, fromIdx, index);
                         loadDailyExpenses();
@@ -1415,60 +1447,22 @@
                 }
                 draggedIndex = null;
             });
-
             el.addEventListener('dragend', () => {
                 el.classList.remove('dragging-item');
                 container.querySelectorAll('.drag-over-target').forEach(node => node.classList.remove('drag-over-target'));
                 draggedIndex = null;
             });
-
-            el.addEventListener('touchstart', () => {
-                draggedIndex = index;
-                el.classList.add('dragging-item');
-            }, { passive: true });
-
-            el.addEventListener('touchmove', (e) => {
-                if (draggedIndex === null) return;
-                const touch = e.touches[0];
-                const targetEl = document.elementFromPoint(touch.clientX, touch.clientY)?.closest('[data-drag-index]');
-                container.querySelectorAll('.drag-over-target').forEach(node => node.classList.remove('drag-over-target'));
-                if (targetEl) targetEl.classList.add('drag-over-target');
-            }, { passive: true });
-
-            el.addEventListener('touchend', (e) => {
-                el.classList.remove('dragging-item');
-                const touch = e.changedTouches[0];
-                const targetEl = document.elementFromPoint(touch.clientX, touch.clientY)?.closest('[data-drag-index]');
-                container.querySelectorAll('.drag-over-target').forEach(node => node.classList.remove('drag-over-target'));
-                if (targetEl && draggedIndex !== null) {
-                    const targetIdx = parseInt(targetEl.dataset.dragIndex, 10);
-                    if (!isNaN(targetIdx) && targetIdx !== draggedIndex) {
-                        if (type === 'shops') {
-                            reorderArrayItems(window.db[activeBusiness].shops, draggedIndex, targetIdx);
-                            if (activeBusiness === 'dealers') renderDealersShopsGrid();
-                            else renderFarmShopsGrid();
-                        } else if (type === 'expenses') {
-                            reorderArrayItems(window.db[activeBusiness].expenseCategories, draggedIndex, targetIdx);
-                            loadDailyExpenses();
-                        }
-                    }
-                }
-                draggedIndex = null;
-            });
         }
 
-        // ROUTING & BUSINESS SWITCHING LOGIC
+        // ROUTING
         function openLandingPage() {
             activeBusiness = null;
-            orderEditing.shops = false;
-            orderEditing.expenses = false;
-            homeExpenseSelecting = false;
+            orderEditing.shops = false; orderEditing.expenses = false; expenseGroupSelecting = null;
             hideAllViews();
             document.getElementById('view-landing').classList.remove('hidden');
             document.getElementById('bottomNav').classList.add('hidden');
             document.getElementById('switchBizBtn').classList.add('hidden');
             document.getElementById('backBtn').classList.add('hidden');
-            
             document.getElementById('mainHeader').className = "bg-gradient-to-r from-emerald-800 to-teal-900 text-white p-4 sticky top-0 z-30 shadow-md";
             document.getElementById('appHeaderTitle').innerText = "ව්‍යාපාර තේරීම";
             document.getElementById('appHeaderSubtitle').innerText = "Business Cloud Portal";
@@ -1477,128 +1471,73 @@
 
         function selectBusiness(biz) {
             activeBusiness = biz;
-            orderEditing.shops = false;
-            orderEditing.expenses = false;
-            homeExpenseSelecting = false;
+            orderEditing.shops = false; orderEditing.expenses = false; expenseGroupSelecting = null;
             document.getElementById('switchBizBtn').classList.remove('hidden');
             document.getElementById('bottomNav').classList.remove('hidden');
-
-            const header = document.getElementById('mainHeader');
-            const title = document.getElementById('appHeaderTitle');
-            const subtitle = document.getElementById('appHeaderSubtitle');
-            const icon = document.getElementById('businessHeaderIcon');
-            const navShopsIcon = document.getElementById('navShopsIcon');
-            const navShopsText = document.getElementById('navShopsText');
-
+            const header = document.getElementById('mainHeader'), title = document.getElementById('appHeaderTitle'),
+                subtitle = document.getElementById('appHeaderSubtitle'), icon = document.getElementById('businessHeaderIcon'),
+                navShopsIcon = document.getElementById('navShopsIcon'), navShopsText = document.getElementById('navShopsText');
             if (biz === 'dealers') {
                 header.className = "bg-gradient-to-r from-emerald-800 to-teal-900 text-white p-4 sticky top-0 z-30 shadow-md";
-                title.innerText = "Food Dealers";
-                subtitle.innerText = "කඩවල් ජාල පාලනය";
+                title.innerText = "Food Dealers"; subtitle.innerText = "කඩවල් ජාල පාලනය";
                 icon.innerHTML = `<i class="fa-solid fa-shop text-amber-300"></i>`;
-                navShopsIcon.className = "fa-solid fa-store text-lg";
-                navShopsText.innerText = "කඩවල්";
+                navShopsIcon.className = "fa-solid fa-store text-lg"; navShopsText.innerText = "කඩවල්";
             } else {
                 header.className = "bg-gradient-to-r from-amber-700 to-orange-800 text-white p-4 sticky top-0 z-30 shadow-md";
-                title.innerText = "Poultry Farm House";
-                subtitle.innerText = "බිත්තර & කුකුළු මස් ෆාම්";
+                title.innerText = "Poultry Farm House"; subtitle.innerText = "බිත්තර & කුකුළු මස් ෆාම්";
                 icon.innerHTML = `<i class="fa-solid fa-egg text-yellow-200"></i>`;
-                navShopsIcon.className = "fa-solid fa-feather-pointed text-lg";
-                navShopsText.innerText = "ෆාම් කඩවල්";
+                navShopsIcon.className = "fa-solid fa-feather-pointed text-lg"; navShopsText.innerText = "ෆාම් කඩවල්";
             }
-
             updateCapitalDisplays(biz);
             navigateToTab('shops');
         }
 
         function hideAllViews() {
-            const views = [
-                'landing', 'dealers-shops', 'dealers-shop-detail', 
-                'farm-shops', 'farm-shop-detail', 'items', 'expenses', 
-                'admin-unified'
-            ];
-            views.forEach(id => {
-                const el = document.getElementById(`view-${id}`);
-                if (el) el.classList.add('hidden');
-            });
+            ['landing', 'dealers-shops', 'dealers-shop-detail', 'farm-shops', 'farm-shop-detail', 'items', 'expenses', 'admin-unified']
+                .forEach(id => document.getElementById(`view-${id}`)?.classList.add('hidden'));
         }
 
         function navigateToTab(tab) {
-            activeTab = tab;
-            hideAllViews();
-            updateCapitalDisplays(activeBusiness);
-
+            activeTab = tab; hideAllViews(); updateCapitalDisplays(activeBusiness);
             ['shops', 'items', 'expenses', 'admin'].forEach(t => {
                 const btn = document.getElementById(`nav-${t}`);
-                if (btn) {
-                    if (t === tab || (t === 'shops' && tab === 'shop-detail')) {
-                        btn.className = activeBusiness === 'dealers' 
-                            ? "flex flex-col items-center justify-center text-emerald-600 font-bold" 
-                            : "flex flex-col items-center justify-center text-amber-600 font-bold";
-                    } else {
-                        btn.className = "flex flex-col items-center justify-center text-slate-400 font-normal";
-                    }
-                }
+                if (btn) btn.className = (t === tab || (t === 'shops' && tab === 'shop-detail'))
+                    ? (activeBusiness === 'dealers' ? "flex flex-col items-center justify-center text-emerald-600 font-bold" : "flex flex-col items-center justify-center text-amber-600 font-bold")
+                    : "flex flex-col items-center justify-center text-slate-400 font-normal";
             });
-
-            const backBtn = document.getElementById('backBtn');
-            backBtn.classList.add('hidden');
-
+            document.getElementById('backBtn').classList.add('hidden');
             if (tab === 'shops') {
                 updateOrderButtonsUI();
-                if (activeBusiness === 'dealers') {
-                    document.getElementById('view-dealers-shops').classList.remove('hidden');
-                    renderDealersShopsGrid();
-                } else {
-                    document.getElementById('view-farm-shops').classList.remove('hidden');
-                    loadFarmProductionData();
-                    renderFarmShopsGrid();
-                }
+                if (activeBusiness === 'dealers') { document.getElementById('view-dealers-shops').classList.remove('hidden'); renderDealersShopsGrid(); }
+                else { document.getElementById('view-farm-shops').classList.remove('hidden'); loadFarmProductionData(); renderFarmShopsGrid(); }
             } else if (tab === 'shop-detail') {
-                backBtn.classList.remove('hidden');
-                if (activeBusiness === 'dealers') {
-                    document.getElementById('view-dealers-shop-detail').classList.remove('hidden');
-                    loadDealersShopData();
-                } else {
-                    document.getElementById('view-farm-shop-detail').classList.remove('hidden');
-                    loadFarmShopData();
-                }
-            } else if (tab === 'items') {
-                document.getElementById('view-items').classList.remove('hidden');
-                renderItemsTab();
-            } else if (tab === 'expenses') {
-                updateOrderButtonsUI();
-                updateHomeExpenseButtonUI();
-                document.getElementById('view-expenses').classList.remove('hidden');
-                loadDailyExpenses();
-            } else if (tab === 'admin') {
-                document.getElementById('view-admin-unified').classList.remove('hidden');
-                renderUnifiedAdminDashboard();
-            }
+                document.getElementById('backBtn').classList.remove('hidden');
+                if (activeBusiness === 'dealers') { document.getElementById('view-dealers-shop-detail').classList.remove('hidden'); loadDealersShopData(); }
+                else { document.getElementById('view-farm-shop-detail').classList.remove('hidden'); loadFarmShopData(); }
+            } else if (tab === 'items') { document.getElementById('view-items').classList.remove('hidden'); renderItemsTab(); }
+            else if (tab === 'expenses') { updateOrderButtonsUI(); updateExpenseGroupButtonsUI(); document.getElementById('view-expenses').classList.remove('hidden'); loadDailyExpenses(); }
+            else if (tab === 'admin') { document.getElementById('view-admin-unified').classList.remove('hidden'); renderUnifiedAdminDashboard(); }
         }
-
-        function navigateBack() {
-            navigateToTab('shops');
-        }
+        function navigateBack() { navigateToTab('shops'); }
 
         function getEffectiveUnitPrice(item, selectedDate) {
-            if (!item || !item.priceHistory || item.priceHistory.length === 0) return 0;
+            if (!item?.priceHistory?.length) return 0;
             const valid = item.priceHistory.filter(ph => ph.date <= selectedDate);
-            if (valid.length === 0) return item.priceHistory[0].price;
+            if (!valid.length) return item.priceHistory[0].price;
             valid.sort((a, b) => b.date.localeCompare(a.date));
             return valid[0].price;
         }
 
-        // FOOD DEALERS LOGIC
+        // FOOD DEALERS SHOPS
         function renderDealersShopsGrid() {
             const grid = document.getElementById('dealersShopsGrid');
             const shops = window.db.dealers.shops || [];
             document.getElementById('dealersShopCountBadge').innerText = `${shops.length} Shops`;
             grid.innerHTML = '';
-
             shops.forEach((shop, idx) => {
                 const box = document.createElement('div');
                 box.className = `bg-white p-4 rounded-2xl shadow-sm border ${orderEditing.shops ? 'border-emerald-500 ring-2 ring-emerald-200 cursor-grab active:cursor-grabbing' : 'border-slate-200 hover:border-emerald-500 cursor-pointer'} hover:shadow-md transition flex flex-col justify-between h-32 group`;
-                box.onclick = () => { if (!orderEditing.shops) openShopDetail(shop.id); };
+                box.onclick = () => { if (!orderEditing.shops) { activeShopId = shop.id; navigateToTab('shop-detail'); } };
                 box.innerHTML = `
                     <div class="flex justify-between items-start">
                         <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-lg">
@@ -1611,28 +1550,15 @@
                     <div>
                         <h3 class="font-bold text-sm text-slate-800 group-hover:text-emerald-700 transition line-clamp-2">${escapeHtml(shop.name)}</h3>
                         <p class="text-[10px] ${orderEditing.shops ? 'text-emerald-700 font-bold' : 'text-slate-400'} mt-0.5">${orderEditing.shops ? 'ඇදගෙන යන්න (Drag)' : 'විකුණුම් බලන්න &rarr;'}</p>
-                    </div>
-                `;
+                    </div>`;
                 attachDragAndDropHandlers(box, 'shops', idx, grid);
                 grid.appendChild(box);
             });
-
             const addCard = document.createElement('div');
             addCard.className = "bg-emerald-50/60 border-2 border-dashed border-emerald-300 p-4 rounded-2xl hover:bg-emerald-100/50 transition cursor-pointer flex flex-col items-center justify-center text-center h-32 text-emerald-700";
             addCard.onclick = () => openAddShopModal();
-            addCard.innerHTML = `
-                <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold shadow-sm mb-1">
-                    <i class="fa-solid fa-plus text-xs"></i>
-                </div>
-                <span class="font-bold text-xs">Add a Shop</span>
-                <span class="text-[9px] text-emerald-600">අලුත් කඩයක් ඇඩ් කරන්න</span>
-            `;
+            addCard.innerHTML = `<div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold shadow-sm mb-1"><i class="fa-solid fa-plus text-xs"></i></div><span class="font-bold text-xs">Add a Shop</span><span class="text-[9px] text-emerald-600">අලුත් කඩයක් ඇඩ් කරන්න</span>`;
             grid.appendChild(addCard);
-        }
-
-        function openShopDetail(shopId) {
-            activeShopId = shopId;
-            navigateToTab('shop-detail');
         }
 
         function loadDealersShopData() {
@@ -1640,36 +1566,21 @@
             const container = document.getElementById('dealersItemsContainer');
             const shop = (window.db.dealers.shops || []).find(s => s.id === activeShopId);
             if (!shop) return;
-
             document.getElementById('dealersDetailShopTitle').innerText = shop.name;
-
             const shopItems = (window.db.dealers.items || []).filter(i => i.shopId === activeShopId);
             container.innerHTML = '';
-
-            if (shopItems.length === 0) {
-                container.innerHTML = `
-                    <div class="bg-white p-6 rounded-2xl text-center border border-slate-200">
-                        <i class="fa-solid fa-box-open text-3xl text-slate-300 mb-2"></i>
-                        <p class="text-xs font-semibold text-slate-500">මෙම කඩයට තවම භාණ්ඩ ඇතුළත් කර නොමැත.</p>
-                        <button onclick="navigateToTab('items')" class="mt-3 text-xs bg-emerald-600 text-white font-bold px-3 py-1.5 rounded-lg">+ භාණ්ඩ එකතු කරන්න</button>
-                    </div>
-                `;
+            if (!shopItems.length) {
+                container.innerHTML = `<div class="bg-white p-6 rounded-2xl text-center border border-slate-200"><i class="fa-solid fa-box-open text-3xl text-slate-300 mb-2"></i><p class="text-xs font-semibold text-slate-500">මෙම කඩයට තවම භාණ්ඩ ඇතුළත් කර නොමැත.</p></div>`;
                 document.getElementById('dealersShopTotalRevenue').innerText = 'Rs. 0.00';
                 return;
             }
-
             let grandTotal = 0;
-
             shopItems.forEach(item => {
                 const effectivePrice = getEffectiveUnitPrice(item, date);
-                const dayEntry = (window.db.dealers.dailySales && window.db.dealers.dailySales[date] && window.db.dealers.dailySales[date][item.id]) || { delivered: 0, remaining: 0 };
-                
-                const delivered = Number(dayEntry.delivered) || 0;
-                const remaining = Number(dayEntry.remaining) || 0;
-                const sold = Math.max(0, delivered - remaining);
-                const itemTotal = sold * effectivePrice;
+                const dayEntry = window.db.dealers.dailySales?.[date]?.[item.id] || { delivered: 0, remaining: 0 };
+                const delivered = Number(dayEntry.delivered) || 0, remaining = Number(dayEntry.remaining) || 0;
+                const sold = Math.max(0, delivered - remaining), itemTotal = sold * effectivePrice;
                 grandTotal += itemTotal;
-
                 const itemCard = document.createElement('div');
                 itemCard.className = "bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200 space-y-3";
                 itemCard.innerHTML = `
@@ -1678,9 +1589,7 @@
                             <h4 class="font-bold text-sm text-slate-800">${escapeHtml(item.name)}</h4>
                             <div class="flex items-center gap-2 mt-0.5">
                                 <span class="text-xs text-slate-500">මිල: <strong class="text-slate-700">Rs. ${effectivePrice.toFixed(2)}</strong></span>
-                                <button onclick="openChangePriceModal('${item.id}', ${effectivePrice})" class="text-[10px] bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200 px-2 py-0.5 rounded font-bold">
-                                    Change
-                                </button>
+                                <button onclick="openChangePriceModal('${item.id}', ${effectivePrice})" class="text-[10px] bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200 px-2 py-0.5 rounded font-bold">Change</button>
                             </div>
                         </div>
                         <div class="text-right">
@@ -1688,98 +1597,59 @@
                             <span class="text-sm font-black text-emerald-600">Rs. ${itemTotal.toFixed(2)}</span>
                         </div>
                     </div>
-
                     <div class="grid grid-cols-3 gap-2 text-center">
-                        <div>
-                            <label class="block text-[10px] font-bold text-slate-500 mb-1">දුන් ගාණ (Units)</label>
-                            <input type="number" min="0" step="1" inputmode="numeric" value="${delivered || ''}" placeholder="0" 
-                                onchange="handleStockInput('dealers', '${item.id}', 'delivered', this.value)" 
-                                class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-center text-sm font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500 outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-[10px] font-bold text-slate-500 mb-1">ඉතුරු ගාණ (Remains)</label>
-                            <input type="number" min="0" step="1" inputmode="numeric" value="${remaining || ''}" placeholder="0" 
-                                onchange="handleStockInput('dealers', '${item.id}', 'remaining', this.value)" 
-                                class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-center text-sm font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500 outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-[10px] font-bold text-slate-500 mb-1">විකුණූ (Sold)</label>
-                            <div class="w-full bg-emerald-50 border border-emerald-200 rounded-lg p-2 text-center text-sm font-extrabold text-emerald-700">
-                                ${sold}
-                            </div>
-                        </div>
-                    </div>
-                `;
+                        <div><label class="block text-[10px] font-bold text-slate-500 mb-1">දුන් ගාණ</label><input type="number" min="0" step="1" value="${delivered || ''}" placeholder="0" onchange="handleStockInput('dealers', '${item.id}', 'delivered', this.value)" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-center text-sm font-bold"></div>
+                        <div><label class="block text-[10px] font-bold text-slate-500 mb-1">ඉතුරු ගාණ</label><input type="number" min="0" step="1" value="${remaining || ''}" placeholder="0" onchange="handleStockInput('dealers', '${item.id}', 'remaining', this.value)" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-center text-sm font-bold"></div>
+                        <div><label class="block text-[10px] font-bold text-slate-500 mb-1">විකුණූ</label><div class="w-full bg-emerald-50 border border-emerald-200 rounded-lg p-2 text-center text-sm font-extrabold text-emerald-700">${sold}</div></div>
+                    </div>`;
                 container.appendChild(itemCard);
             });
-
             document.getElementById('dealersShopTotalRevenue').innerText = `Rs. ${grandTotal.toFixed(2)}`;
             updateCapitalDisplays('dealers');
         }
 
-        // POULTRY FARM HOUSE LOGIC
+        // POULTRY FARM
         function loadFarmProductionData() {
             const date = document.getElementById('farmProductionDateInput').value;
-            const entry = (window.db.farm.dailyEggProduction && window.db.farm.dailyEggProduction[date]) || { total: 0, damaged: 0 };
-            
+            const entry = window.db.farm.dailyEggProduction?.[date] || { total: 0, damaged: 0 };
             document.getElementById('prodTotalEggs').value = entry.total || '';
             document.getElementById('prodDamagedEggs').value = entry.damaged || '';
-            
-            const total = Number(entry.total) || 0;
-            const damaged = Number(entry.damaged) || 0;
-            const sellable = Math.max(0, total - damaged);
-            document.getElementById('prodSellableEggs').innerText = sellable;
+            document.getElementById('prodSellableEggs').innerText = Math.max(0, (Number(entry.total) || 0) - (Number(entry.damaged) || 0));
         }
-
         function saveFarmProduction() {
             const date = document.getElementById('farmProductionDateInput').value;
-            const total = Math.max(0, parseInt(document.getElementById('prodTotalEggs').value) || 0);
-            const damaged = Math.max(0, parseInt(document.getElementById('prodDamagedEggs').value) || 0);
-
             if (!window.db.farm.dailyEggProduction) window.db.farm.dailyEggProduction = {};
-            window.db.farm.dailyEggProduction[date] = { total, damaged };
-            triggerSave();
-            loadFarmProductionData();
+            window.db.farm.dailyEggProduction[date] = {
+                total: Math.max(0, parseInt(document.getElementById('prodTotalEggs').value) || 0),
+                damaged: Math.max(0, parseInt(document.getElementById('prodDamagedEggs').value) || 0)
+            };
+            triggerSave(); loadFarmProductionData();
         }
-
         function renderFarmShopsGrid() {
             const grid = document.getElementById('farmShopsGrid');
             const shops = window.db.farm.shops || [];
             document.getElementById('farmShopCountBadge').innerText = `${shops.length} Buyers`;
             grid.innerHTML = '';
-
             shops.forEach((shop, idx) => {
                 const box = document.createElement('div');
                 box.className = `bg-white p-4 rounded-2xl shadow-sm border ${orderEditing.shops ? 'border-amber-500 ring-2 ring-amber-200 cursor-grab active:cursor-grabbing' : 'border-slate-200 hover:border-amber-500 cursor-pointer'} hover:shadow-md transition flex flex-col justify-between h-32 group`;
-                box.onclick = () => { if (!orderEditing.shops) openShopDetail(shop.id); };
+                box.onclick = () => { if (!orderEditing.shops) { activeShopId = shop.id; navigateToTab('shop-detail'); } };
                 box.innerHTML = `
                     <div class="flex justify-between items-start">
-                        <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-lg">
-                            <i class="${orderEditing.shops ? 'fa-solid fa-grip-vertical' : 'fa-solid fa-feather-pointed'}"></i>
-                        </div>
-                        <button onclick="event.stopPropagation(); deleteShop('${shop.id}')" class="text-slate-300 hover:text-rose-500 p-1">
-                            <i class="fa-solid fa-trash-can text-xs"></i>
-                        </button>
+                        <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-lg"><i class="${orderEditing.shops ? 'fa-solid fa-grip-vertical' : 'fa-solid fa-feather-pointed'}"></i></div>
+                        <button onclick="event.stopPropagation(); deleteShop('${shop.id}')" class="text-slate-300 hover:text-rose-500 p-1"><i class="fa-solid fa-trash-can text-xs"></i></button>
                     </div>
                     <div>
                         <h3 class="font-bold text-sm text-slate-800 group-hover:text-amber-700 transition line-clamp-2">${escapeHtml(shop.name)}</h3>
                         <p class="text-[10px] ${orderEditing.shops ? 'text-amber-700 font-bold' : 'text-slate-400'} mt-0.5">${orderEditing.shops ? 'ඇදගෙන යන්න (Drag)' : 'බිත්තර / මස් ලබාදීම් &rarr;'}</p>
-                    </div>
-                `;
+                    </div>`;
                 attachDragAndDropHandlers(box, 'shops', idx, grid);
                 grid.appendChild(box);
             });
-
             const addCard = document.createElement('div');
             addCard.className = "bg-amber-50/60 border-2 border-dashed border-amber-300 p-4 rounded-2xl hover:bg-amber-100/50 transition cursor-pointer flex flex-col items-center justify-center text-center h-32 text-amber-700";
             addCard.onclick = () => openAddShopModal();
-            addCard.innerHTML = `
-                <div class="w-8 h-8 rounded-full bg-amber-600 text-white flex items-center justify-center font-bold shadow-sm mb-1">
-                    <i class="fa-solid fa-plus text-xs"></i>
-                </div>
-                <span class="font-bold text-xs">Add Buyer/Shop</span>
-                <span class="text-[9px] text-amber-600">ගණුදෙනුකරුවෙකු ඇඩ් කරන්න</span>
-            `;
+            addCard.innerHTML = `<div class="w-8 h-8 rounded-full bg-amber-600 text-white flex items-center justify-center font-bold shadow-sm mb-1"><i class="fa-solid fa-plus text-xs"></i></div><span class="font-bold text-xs">Add Buyer/Shop</span>`;
             grid.appendChild(addCard);
         }
 
@@ -1788,143 +1658,76 @@
             const container = document.getElementById('farmItemsContainer');
             const shop = (window.db.farm.shops || []).find(s => s.id === activeShopId);
             if (!shop) return;
-
             document.getElementById('farmDetailShopTitle').innerText = shop.name;
-
             const shopItems = (window.db.farm.items || []).filter(i => i.shopId === activeShopId);
             container.innerHTML = '';
-
-            if (shopItems.length === 0) {
-                container.innerHTML = `
-                    <div class="bg-white p-6 rounded-2xl text-center border border-slate-200">
-                        <i class="fa-solid fa-egg text-3xl text-slate-300 mb-2"></i>
-                        <p class="text-xs font-semibold text-slate-500">මෙම ගණුදෙනුකරුට තවම නිපැයුම් ඇතුළත් කර නොමැත.</p>
-                        <button onclick="navigateToTab('items')" class="mt-3 text-xs bg-amber-600 text-white font-bold px-3 py-1.5 rounded-lg">+ නිපැයුම් එකතු කරන්න</button>
-                    </div>
-                `;
+            if (!shopItems.length) {
+                container.innerHTML = `<div class="bg-white p-6 rounded-2xl text-center border border-slate-200"><p class="text-xs font-semibold text-slate-500">නිපැයුම් ඇතුළත් කර නොමැත.</p></div>`;
                 document.getElementById('farmShopTotalRevenue').innerText = 'Rs. 0.00';
                 return;
             }
-
             let grandTotal = 0;
-
             shopItems.forEach(item => {
                 const effectivePrice = getEffectiveUnitPrice(item, date);
-                const dayEntry = (window.db.farm.dailySales && window.db.farm.dailySales[date] && window.db.farm.dailySales[date][item.id]) || { delivered: 0, remaining: 0 };
-                
-                const delivered = Number(dayEntry.delivered) || 0;
-                const remaining = Number(dayEntry.remaining) || 0;
-                const sold = Math.max(0, delivered - remaining);
-                const itemTotal = sold * effectivePrice;
+                const dayEntry = window.db.farm.dailySales?.[date]?.[item.id] || { delivered: 0, remaining: 0 };
+                const delivered = Number(dayEntry.delivered) || 0, remaining = Number(dayEntry.remaining) || 0;
+                const sold = Math.max(0, delivered - remaining), itemTotal = sold * effectivePrice;
                 grandTotal += itemTotal;
-
                 const itemCard = document.createElement('div');
                 itemCard.className = "bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200 space-y-3";
                 itemCard.innerHTML = `
                     <div class="flex justify-between items-center border-b border-slate-100 pb-2">
-                        <div>
-                            <h4 class="font-bold text-sm text-slate-800">${escapeHtml(item.name)}</h4>
-                            <div class="flex items-center gap-2 mt-0.5">
-                                <span class="text-xs text-slate-500">මිල: <strong class="text-slate-700">Rs. ${effectivePrice.toFixed(2)}</strong></span>
-                                <button onclick="openChangePriceModal('${item.id}', ${effectivePrice})" class="text-[10px] bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200 px-2 py-0.5 rounded font-bold">
-                                    Change
-                                </button>
-                            </div>
-                        </div>
-                        <div class="text-right">
-                            <span class="text-[10px] text-slate-400 block uppercase font-bold">මුළු එකතුව</span>
-                            <span class="text-sm font-black text-amber-600">Rs. ${itemTotal.toFixed(2)}</span>
-                        </div>
+                        <div><h4 class="font-bold text-sm text-slate-800">${escapeHtml(item.name)}</h4><span class="text-xs text-slate-500">Rs. ${effectivePrice.toFixed(2)}</span> <button onclick="openChangePriceModal('${item.id}', ${effectivePrice})" class="text-[10px] bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded font-bold ml-1">Change</button></div>
+                        <span class="text-sm font-black text-amber-600">Rs. ${itemTotal.toFixed(2)}</span>
                     </div>
-
                     <div class="grid grid-cols-3 gap-2 text-center">
-                        <div>
-                            <label class="block text-[10px] font-bold text-slate-500 mb-1">දුන් ගාණ (Units)</label>
-                            <input type="number" min="0" step="1" inputmode="numeric" value="${delivered || ''}" placeholder="0" 
-                                onchange="handleStockInput('farm', '${item.id}', 'delivered', this.value)" 
-                                class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-center text-sm font-bold text-slate-800 focus:ring-2 focus:ring-amber-500 outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-[10px] font-bold text-slate-500 mb-1">ඉතුරු ගාණ (Remains)</label>
-                            <input type="number" min="0" step="1" inputmode="numeric" value="${remaining || ''}" placeholder="0" 
-                                onchange="handleStockInput('farm', '${item.id}', 'remaining', this.value)" 
-                                class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-center text-sm font-bold text-slate-800 focus:ring-2 focus:ring-amber-500 outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-[10px] font-bold text-slate-500 mb-1">විකුණූ (Sold)</label>
-                            <div class="w-full bg-amber-50 border border-amber-200 rounded-lg p-2 text-center text-sm font-extrabold text-amber-700">
-                                ${sold}
-                            </div>
-                        </div>
-                    </div>
-                `;
+                        <div><label class="block text-[10px] font-bold text-slate-500 mb-1">දුන්</label><input type="number" min="0" step="1" value="${delivered || ''}" placeholder="0" onchange="handleStockInput('farm', '${item.id}', 'delivered', this.value)" class="w-full bg-slate-50 border rounded-lg p-2 text-center text-sm font-bold"></div>
+                        <div><label class="block text-[10px] font-bold text-slate-500 mb-1">ඉතුරු</label><input type="number" min="0" step="1" value="${remaining || ''}" placeholder="0" onchange="handleStockInput('farm', '${item.id}', 'remaining', this.value)" class="w-full bg-slate-50 border rounded-lg p-2 text-center text-sm font-bold"></div>
+                        <div><label class="block text-[10px] font-bold text-slate-500 mb-1">විකුණූ</label><div class="w-full bg-amber-50 border border-amber-200 rounded-lg p-2 text-center text-sm font-extrabold text-amber-700">${sold}</div></div>
+                    </div>`;
                 container.appendChild(itemCard);
             });
-
             document.getElementById('farmShopTotalRevenue').innerText = `Rs. ${grandTotal.toFixed(2)}`;
             updateCapitalDisplays('farm');
         }
 
         function handleStockInput(biz, itemId, field, value) {
-            const dateInputId = biz === 'dealers' ? 'dealersDateInput' : 'farmDateInput';
-            const date = document.getElementById(dateInputId).value;
-            
+            const date = document.getElementById(biz === 'dealers' ? 'dealersDateInput' : 'farmDateInput').value;
             if (!window.db[biz].dailySales) window.db[biz].dailySales = {};
             if (!window.db[biz].dailySales[date]) window.db[biz].dailySales[date] = {};
             if (!window.db[biz].dailySales[date][itemId]) window.db[biz].dailySales[date][itemId] = { delivered: 0, remaining: 0 };
-
             window.db[biz].dailySales[date][itemId][field] = Math.max(0, parseInt(value) || 0);
             triggerSave();
-            
-            if (biz === 'dealers') loadDealersShopData();
-            else loadFarmShopData();
+            biz === 'dealers' ? loadDealersShopData() : loadFarmShopData();
         }
 
-        // MODALS LOGIC
+        // ADD / DELETE SHOPS (WITH CONFIRM DIALOG)
         function openAddShopModal() {
             document.getElementById('newShopNameInput').value = '';
-            const title = document.getElementById('modalAddTitle');
-            const label = document.getElementById('modalAddLabel');
-            if (activeBusiness === 'dealers') {
-                title.innerText = 'අලුත් කඩයක් ඇඩ් කරන්න';
-                label.innerText = 'කඩේ නම (Shop Name)';
-            } else {
-                title.innerText = 'අලුත් ගණුදෙනුකරුවෙකු / කඩයක් ඇඩ් කරන්න';
-                label.innerText = 'ගණුදෙනුකරුගේ නම (Buyer/Shop Name)';
-            }
+            document.getElementById('modalAddTitle').innerText = activeBusiness === 'dealers' ? 'අලුත් කඩයක් ඇඩ් කරන්න' : 'අලුත් ගණුදෙනුකරුවෙකු ඇඩ් කරන්න';
+            document.getElementById('modalAddLabel').innerText = activeBusiness === 'dealers' ? 'කඩේ නම (Shop Name)' : 'ගණුදෙනුකරුගේ නම';
             document.getElementById('addShopModal').classList.remove('hidden');
         }
-
-        function closeAddShopModal() {
-            document.getElementById('addShopModal').classList.add('hidden');
-        }
-
+        function closeAddShopModal() { document.getElementById('addShopModal').classList.add('hidden'); }
         function handleCreateShop(e) {
             e.preventDefault();
             const name = document.getElementById('newShopNameInput').value.trim();
             if (!name) return;
-
-            const newShop = {
-                id: (activeBusiness === 'dealers' ? 'dshop_' : 'fshop_') + Date.now(),
-                name: name
-            };
             if (!window.db[activeBusiness].shops) window.db[activeBusiness].shops = [];
-            window.db[activeBusiness].shops.push(newShop);
-            triggerSave();
-            closeAddShopModal();
-
-            if (activeBusiness === 'dealers') renderDealersShopsGrid();
-            else renderFarmShopsGrid();
+            window.db[activeBusiness].shops.push({ id: (activeBusiness === 'dealers' ? 'dshop_' : 'fshop_') + Date.now(), name });
+            triggerSave(); closeAddShopModal();
+            activeBusiness === 'dealers' ? renderDealersShopsGrid() : renderFarmShopsGrid();
         }
 
         function deleteShop(shopId) {
-            if (!confirm('ඔබට මෙය ඉවත් කිරීමට අවශ්‍යද?')) return;
+            const shop = (window.db[activeBusiness].shops || []).find(s => s.id === shopId);
+            const shopName = shop ? `"${shop.name}"` : 'මෙම කඩය';
+            if (!confirm(`${shopName} සහ එහි සියලුම භාණ්ඩ ඉවත් කිරීමට ඔබට විශ්වාසද?`)) return;
             window.db[activeBusiness].shops = (window.db[activeBusiness].shops || []).filter(s => s.id !== shopId);
             window.db[activeBusiness].items = (window.db[activeBusiness].items || []).filter(i => i.shopId !== shopId);
             triggerSave();
-            
-            if (activeBusiness === 'dealers') renderDealersShopsGrid();
-            else renderFarmShopsGrid();
+            activeBusiness === 'dealers' ? renderDealersShopsGrid() : renderFarmShopsGrid();
+            showToast('කඩය ඉවත් කරන ලදී.');
         }
 
         function openChangePriceModal(itemId, currentPrice) {
@@ -1932,215 +1735,112 @@
             document.getElementById('modalNewPriceInput').value = currentPrice;
             document.getElementById('changePriceModal').classList.remove('hidden');
         }
-
-        function closePriceModal() {
-            document.getElementById('changePriceModal').classList.add('hidden');
-        }
-
+        function closePriceModal() { document.getElementById('changePriceModal').classList.add('hidden'); }
         function handleUpdateUnitPrice(e) {
             e.preventDefault();
             const itemId = document.getElementById('modalItemId').value;
             const newPrice = parseFloat(document.getElementById('modalNewPriceInput').value);
-            const dateInputId = activeBusiness === 'dealers' ? 'dealersDateInput' : 'farmDateInput';
-            const date = document.getElementById(dateInputId).value;
-
+            const date = document.getElementById(activeBusiness === 'dealers' ? 'dealersDateInput' : 'farmDateInput').value;
             if (isNaN(newPrice) || newPrice < 0) return;
-
             const item = (window.db[activeBusiness].items || []).find(i => i.id === itemId);
             if (item) {
                 if (!item.priceHistory) item.priceHistory = [];
                 const idx = item.priceHistory.findIndex(ph => ph.date === date);
-                if (idx >= 0) {
-                    item.priceHistory[idx].price = newPrice;
-                } else {
-                    item.priceHistory.push({ date: date, price: newPrice });
-                }
-                triggerSave();
-                closePriceModal();
-                
-                if (activeBusiness === 'dealers') loadDealersShopData();
-                else loadFarmShopData();
+                if (idx >= 0) item.priceHistory[idx].price = newPrice;
+                else item.priceHistory.push({ date, price: newPrice });
+                triggerSave(); closePriceModal();
+                activeBusiness === 'dealers' ? loadDealersShopData() : loadFarmShopData();
             }
         }
 
-        // SHARED ITEMS MANAGEMENT LOGIC
+        // ITEMS (WITH CONFIRM DIALOG ON DELETE)
         function toggleAllItemShops(checked) {
-            const checkboxes = document.querySelectorAll('#itemShopSelect input[type="checkbox"]');
-            checkboxes.forEach(cb => cb.checked = checked);
+            document.querySelectorAll('#itemShopSelect input[type="checkbox"]').forEach(cb => cb.checked = checked);
         }
-
         function renderItemsTab() {
             const select = document.getElementById('itemShopSelect');
-            const title = document.getElementById('addItemSectionTitle');
-            const submitBtn = document.getElementById('addItemSubmitBtn');
-
-            if (activeBusiness === 'dealers') {
-                title.innerText = "Food Dealers: නව භාණ්ඩයක් ඇඩ් කරන්න";
-                submitBtn.className = "w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-sm shadow-md transition";
-            } else {
-                title.innerText = "Poultry Farm: නව නිපැයුමක් ඇඩ් කරන්න";
-                submitBtn.className = "w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl text-sm shadow-md transition";
-            }
-
             const shops = window.db[activeBusiness].shops || [];
-            if (shops.length === 0) {
-                select.innerHTML = `<p class="text-xs text-slate-400 text-center py-2">කඩවල් කිසිවක් නැත.</p>`;
-            } else {
-                const accentClass = activeBusiness === 'dealers' ? 'text-emerald-600 focus:ring-emerald-500' : 'text-amber-600 focus:ring-amber-500';
-                select.innerHTML = shops.map(s => `
-                    <label class="flex items-center gap-2 p-1.5 rounded-lg hover:bg-white cursor-pointer text-xs font-semibold text-slate-700">
-                        <input type="checkbox" value="${s.id}" class="rounded border-slate-300 ${accentClass}">
-                        <span>${escapeHtml(s.name)}</span>
-                    </label>
-                `).join('');
-            }
-
+            document.getElementById('addItemSectionTitle').innerText = activeBusiness === 'dealers' ? "Food Dealers: නව භාණ්ඩයක් ඇඩ් කරන්න" : "Poultry Farm: නව නිපැයුමක් ඇඩ් කරන්න";
+            select.innerHTML = shops.length ? shops.map(s => `<label class="flex items-center gap-2 p-1.5 rounded-lg hover:bg-white cursor-pointer text-xs font-semibold text-slate-700"><input type="checkbox" value="${s.id}" class="rounded border-slate-300"><span>${escapeHtml(s.name)}</span></label>`).join('') : `<p class="text-xs text-slate-400 text-center py-2">කඩවල් නැත.</p>`;
             const list = document.getElementById('allRegisteredItemsList');
-            list.innerHTML = '';
-
             const items = window.db[activeBusiness].items || [];
-            if (items.length === 0) {
-                list.innerHTML = `<p class="text-xs text-slate-400 text-center py-2">භාණ්ඩ කිසිවක් නැත.</p>`;
-                return;
-            }
-
-            items.forEach(item => {
-                const shop = (window.db[activeBusiness].shops || []).find(s => s.id === item.shopId);
-                const latestPrice = item.priceHistory && item.priceHistory.length > 0 ? item.priceHistory[item.priceHistory.length - 1].price : 0;
-                const row = document.createElement('div');
-                row.className = "flex justify-between items-center p-2.5 bg-slate-50 border border-slate-200 rounded-xl";
-                row.innerHTML = `
-                    <div>
-                        <h4 class="font-bold text-xs text-slate-800">${escapeHtml(item.name)}</h4>
-                        <span class="text-[10px] ${activeBusiness==='dealers'?'text-emerald-600':'text-amber-600'} font-semibold">${shop ? escapeHtml(shop.name) : 'Unassigned'}</span>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <span class="text-xs font-black text-slate-700">Rs. ${latestPrice.toFixed(2)}</span>
-                        <button onclick="deleteItem('${item.id}')" class="text-slate-300 hover:text-rose-500">
-                            <i class="fa-solid fa-trash-can text-xs"></i>
-                        </button>
-                    </div>
-                `;
-                list.appendChild(row);
-            });
+            list.innerHTML = items.length ? items.map(item => {
+                const shop = shops.find(s => s.id === item.shopId);
+                const latestPrice = item.priceHistory?.length ? item.priceHistory[item.priceHistory.length - 1].price : 0;
+                return `<div class="flex justify-between items-center p-2.5 bg-slate-50 border border-slate-200 rounded-xl"><div><h4 class="font-bold text-xs text-slate-800">${escapeHtml(item.name)}</h4><span class="text-[10px] text-slate-500 font-semibold">${shop ? escapeHtml(shop.name) : 'Unassigned'}</span></div><div class="flex items-center gap-3"><span class="text-xs font-black text-slate-700">Rs. ${latestPrice.toFixed(2)}</span><button onclick="deleteItem('${item.id}')" class="text-slate-300 hover:text-rose-500"><i class="fa-solid fa-trash-can text-xs"></i></button></div></div>`;
+            }).join('') : `<p class="text-xs text-slate-400 text-center py-2">භාණ්ඩ නැත.</p>`;
         }
-
         function handleAddItem(e) {
             e.preventDefault();
             const selectedShopIds = Array.from(document.querySelectorAll('#itemShopSelect input[type="checkbox"]:checked')).map(cb => cb.value);
             const name = document.getElementById('itemNameInput').value.trim();
             const price = parseFloat(document.getElementById('itemPriceInput').value);
-
-            if (selectedShopIds.length === 0) {
-                alert('කරුණාකර අවම වශයෙන් එක් කඩයක් / ගණුදෙනුකරුවෙකු තෝරන්න.');
-                return;
-            }
+            if (!selectedShopIds.length) { showToast('අවම වශයෙන් එක් කඩයක් තෝරන්න.'); return; }
             if (!name || isNaN(price)) return;
-
             if (!window.db[activeBusiness].items) window.db[activeBusiness].items = [];
             const baseTime = Date.now();
             selectedShopIds.forEach((shopId, index) => {
-                const newItem = {
-                    id: (activeBusiness === 'dealers' ? 'ditem_' : 'fitem_') + baseTime + '_' + index,
-                    shopId: shopId,
-                    name: name,
-                    priceHistory: [{ date: getTodayISO(), price: price }]
-                };
-                window.db[activeBusiness].items.push(newItem);
+                window.db[activeBusiness].items.push({ id: (activeBusiness === 'dealers' ? 'ditem_' : 'fitem_') + baseTime + '_' + index, shopId, name, priceHistory: [{ date: getTodayISO(), price }] });
             });
             triggerSave();
-
             document.getElementById('itemNameInput').value = '';
             document.getElementById('itemPriceInput').value = '';
             renderItemsTab();
         }
-
         function deleteItem(itemId) {
-            if (!confirm('ඔබට මෙම භාණ්ඩය ඉවත් කිරීමට අවශ්‍යද?')) return;
+            const item = (window.db[activeBusiness].items || []).find(i => i.id === itemId);
+            const itemName = item ? `"${item.name}"` : 'මෙම භාණ්ඩය';
+            if (!confirm(`${itemName} ඉවත් කිරීමට ඔබට විශ්වාසද?`)) return;
             window.db[activeBusiness].items = (window.db[activeBusiness].items || []).filter(i => i.id !== itemId);
             triggerSave();
             renderItemsTab();
+            showToast('භාණ්ඩය ඉවත් කරන ලදී.');
         }
 
-        // SHARED EXPENSES TRACKER LOGIC
-        function filterExpenseCategories(query) {
-            expenseSearchQuery = String(query || '').trim().toLowerCase();
-            loadDailyExpenses();
-        }
-
+        // EXPENSES
+        function filterExpenseCategories(query) { expenseSearchQuery = String(query || '').trim().toLowerCase(); loadDailyExpenses(); }
         function loadDailyExpenses() {
-            updateHomeExpenseButtonUI();
+            updateExpenseGroupButtonsUI();
             const date = document.getElementById('expenseDateInput').value;
             const container = document.getElementById('expensesListContainer');
             container.innerHTML = '';
-
             const categories = window.db[activeBusiness].expenseCategories || [];
-            const dayExpenses = (window.db[activeBusiness].dailyExpenses && window.db[activeBusiness].dailyExpenses[date]) || {};
+            const dayExpenses = window.db[activeBusiness].dailyExpenses?.[date] || {};
             let totalExpense = 0;
-
             Object.values(dayExpenses).forEach(v => totalExpense += Number(v || 0));
 
-            if (categories.length === 0) {
-                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-2">වියදම් වර්ග කිසිවක් ඇතුළත් කර නැත.</p>`;
-                document.getElementById('dailyExpenseTotalBadge').innerText = `Rs. ${totalExpense.toFixed(2)}`;
-                updateCapitalDisplays(activeBusiness);
-                return;
-            }
-
-            const filteredEntries = categories
-                .map((cat, idx) => ({ cat, idx }))
-                .filter(({ cat }) => !expenseSearchQuery || cat.toLowerCase().includes(expenseSearchQuery));
-
-            if (filteredEntries.length === 0) {
-                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-2">සෙවූ වියදම් වර්ගය හමු නොවීය.</p>`;
-            }
-
-            filteredEntries.forEach(({ cat, idx }) => {
+            categories.map((cat, idx) => ({ cat, idx })).filter(({ cat }) => !expenseSearchQuery || cat.toLowerCase().includes(expenseSearchQuery)).forEach(({ cat, idx }) => {
                 const cost = dayExpenses[cat] || 0;
                 const isDealers = activeBusiness === 'dealers';
-                const isHome = isDealers && (homeExpenseSelecting ? draftHomeExpenseSet.has(cat) : isDealersHomeCategory(cat));
+                const savedGroup = isDealers ? getDealersExpenseGroup(cat) : 'business';
+                const isDraftSelected = Boolean(expenseGroupSelecting && draftExpenseGroupSet.has(cat));
 
                 const itemRow = document.createElement('div');
                 let rowClasses = `flex items-center justify-between gap-2 p-2.5 rounded-xl border transition `;
-                if (homeExpenseSelecting && isDealers) {
-                    rowClasses += isHome
-                        ? 'bg-amber-100/90 border-amber-500 ring-2 ring-amber-300 cursor-pointer'
-                        : 'bg-slate-50 border-slate-200 hover:border-amber-400 cursor-pointer';
-                    itemRow.onclick = (ev) => {
-                        if (ev.target && ev.target.tagName === 'INPUT') return;
-                        toggleDraftHomeExpenseCategory(cat);
-                    };
+                if (expenseGroupSelecting && isDealers) {
+                    rowClasses += isDraftSelected
+                        ? (expenseGroupSelecting === 'home' ? 'bg-amber-100/90 border-amber-500 ring-2 ring-amber-300 cursor-pointer' : 'bg-purple-100/90 border-purple-500 ring-2 ring-purple-300 cursor-pointer')
+                        : 'bg-slate-50 border-slate-200 cursor-pointer';
+                    itemRow.onclick = (ev) => { if (ev.target && ev.target.tagName === 'INPUT') return; toggleDraftExpenseGroupCategory(cat); };
                 } else {
-                    rowClasses += isHome
-                        ? 'bg-amber-50/70 border-amber-300 '
-                        : 'bg-slate-50 border-slate-200 ';
-                    if (orderEditing.expenses) {
-                        rowClasses += 'border-emerald-500 ring-2 ring-emerald-200 cursor-grab active:cursor-grabbing';
-                    }
+                    rowClasses += savedGroup === 'home' ? 'bg-amber-50/70 border-amber-300 ' : savedGroup === 'other' ? 'bg-purple-50/70 border-purple-300 ' : 'bg-slate-50 border-slate-200 ';
+                    if (orderEditing.expenses) rowClasses += 'border-emerald-500 ring-2 ring-emerald-200 cursor-grab active:cursor-grabbing';
                 }
                 itemRow.className = rowClasses;
 
                 const tagBadge = isDealers
-                    ? (isHome
-                        ? `<span class="ml-1.5 text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-amber-200 text-amber-950">ගෙදර</span>`
+                    ? (savedGroup === 'home' ? `<span class="ml-1.5 text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-amber-200 text-amber-950">ගෙදර</span>`
+                        : savedGroup === 'other' ? `<span class="ml-1.5 text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-purple-200 text-purple-950">Others</span>`
                         : `<span class="ml-1.5 text-[9px] font-bold px-1.5 py-0.5 rounded bg-teal-100 text-teal-800">Business</span>`)
                     : '';
+                const checkboxIcon = expenseGroupSelecting && isDealers
+                    ? `<span class="${expenseGroupSelecting === 'home' ? 'text-amber-700' : 'text-purple-700'} text-sm px-0.5"><i class="fa-solid ${isDraftSelected ? 'fa-square-check' : 'fa-square'}"></i></span>`
+                    : '';
 
-                itemRow.innerHTML = `
-                    ${orderEditing.expenses ? `<span class="text-emerald-600 text-xs px-1"><i class="fa-solid fa-grip-vertical"></i></span>` : ''}
-                    ${homeExpenseSelecting && isDealers ? `<span class="text-amber-700 text-sm px-0.5"><i class="fa-solid ${isHome ? 'fa-square-check' : 'fa-square'}"></i></span>` : ''}
-                    <span class="text-xs font-bold text-slate-700 flex-1">${escapeHtml(cat)}${tagBadge}</span>
-                    <div class="w-32 relative">
-                        <span class="absolute left-2.5 top-2 text-xs text-slate-400 font-semibold">Rs.</span>
-                        <input type="number" min="0" step="0.01" inputmode="decimal" value="${cost || ''}" placeholder="0.00"
-                            onchange="handleExpenseInput('${escapeJsAttr(cat)}', this.value)"
-                            class="w-full bg-white border border-slate-300 rounded-lg pl-8 pr-2 py-1.5 text-right text-xs font-bold text-slate-800 focus:ring-2 ${activeBusiness==='dealers'?'focus:ring-emerald-500':'focus:ring-amber-500'} outline-none">
-                    </div>
-                `;
+                itemRow.innerHTML = `${orderEditing.expenses ? `<span class="text-emerald-600 text-xs px-1"><i class="fa-solid fa-grip-vertical"></i></span>` : ''}${checkboxIcon}<span class="text-xs font-bold text-slate-700 flex-1">${escapeHtml(cat)}${tagBadge}</span><div class="w-32 relative"><span class="absolute left-2.5 top-2 text-xs text-slate-400 font-semibold">Rs.</span><input type="number" min="0" step="0.01" value="${cost || ''}" placeholder="0.00" onchange="handleExpenseInput('${escapeJsAttr(cat)}', this.value)" class="w-full bg-white border border-slate-300 rounded-lg pl-8 pr-2 py-1.5 text-right text-xs font-bold"></div>`;
                 attachDragAndDropHandlers(itemRow, 'expenses', idx, container);
                 container.appendChild(itemRow);
             });
-
             document.getElementById('dailyExpenseTotalBadge').innerText = `Rs. ${totalExpense.toFixed(2)}`;
             updateCapitalDisplays(activeBusiness);
         }
@@ -2151,7 +1851,6 @@
             if (!window.db[activeBusiness].dailyExpenses[date]) window.db[activeBusiness].dailyExpenses[date] = {};
             window.db[activeBusiness].dailyExpenses[date][cat] = Math.max(0, parseFloat(value) || 0);
             triggerSave();
-
             let total = 0;
             Object.values(window.db[activeBusiness].dailyExpenses[date]).forEach(v => total += Number(v || 0));
             document.getElementById('dailyExpenseTotalBadge').innerText = `Rs. ${total.toFixed(2)}`;
@@ -2163,7 +1862,6 @@
             const input = document.getElementById('expenseCatNameInput');
             const catName = input.value.trim();
             if (!catName) return;
-
             if (!window.db[activeBusiness].expenseCategories) window.db[activeBusiness].expenseCategories = [];
             if (!window.db[activeBusiness].expenseCategories.includes(catName)) {
                 window.db[activeBusiness].expenseCategories.push(catName);
@@ -2173,296 +1871,183 @@
             loadDailyExpenses();
         }
 
-        // UNIFIED ADMIN PERIOD & DATE RANGE HELPERS
+        // ADMIN DASHBOARD
         function setUnifiedAdminPeriod(period) {
             unifiedAdminPeriod = period;
             ['daily', 'weekly', 'monthly'].forEach(p => {
-                const btn = document.getElementById(`unifiedPeriod-${p}`);
-                if (btn) btn.className = p === period ? 'px-2.5 py-1 rounded-lg bg-indigo-600 text-white' : 'px-2.5 py-1 rounded-lg text-slate-600';
+                document.getElementById(`unifiedPeriod-${p}`).className = p === period ? 'px-2.5 py-1 rounded-lg bg-indigo-600 text-white' : 'px-2.5 py-1 rounded-lg text-slate-600';
             });
-
-            const monthPicker = document.getElementById('adminUnifiedMonthPicker');
-            const weekPicker = document.getElementById('adminUnifiedWeekPicker');
-            const dayPicker = document.getElementById('adminUnifiedDayPicker');
-            const label = document.getElementById('unifiedPeriodLabel');
-
-            monthPicker.classList.toggle('hidden', period !== 'monthly');
-            weekPicker.classList.toggle('hidden', period !== 'weekly');
-            dayPicker.classList.toggle('hidden', period !== 'daily');
-
-            if (period === 'monthly') label.innerText = 'මාසය තෝරන්න:';
-            else if (period === 'weekly') label.innerText = 'සතිය තෝරන්න:';
-            else label.innerText = 'දිනය තෝරන්න:';
-
+            document.getElementById('adminUnifiedMonthPicker').classList.toggle('hidden', period !== 'monthly');
+            document.getElementById('adminUnifiedWeekPicker').classList.toggle('hidden', period !== 'weekly');
+            document.getElementById('adminUnifiedDayPicker').classList.toggle('hidden', period !== 'daily');
+            document.getElementById('unifiedPeriodLabel').innerText = period === 'monthly' ? 'මාසය තෝරන්න:' : period === 'weekly' ? 'සතිය තෝරන්න:' : 'දිනය තෝරන්න:';
             renderUnifiedAdminDashboard();
         }
 
+        function getActivePeriodDisplayLabel() {
+            if (unifiedAdminPeriod === 'daily') return `දිනය: ${document.getElementById('adminUnifiedDayPicker').value}`;
+            if (unifiedAdminPeriod === 'weekly') {
+                const w = document.getElementById('adminUnifiedWeekPicker').value;
+                const r = getWeekDateRange(w);
+                return r ? `සතිය: ${r.start} - ${r.end}` : `සතිය: ${w}`;
+            }
+            return `මාසය: ${document.getElementById('adminUnifiedMonthPicker').value}`;
+        }
+
         function getWeekDateRange(weekStr) {
-            if (!weekStr || !weekStr.includes('-W')) return null;
-            const [yearPart, weekPart] = weekStr.split('-W');
-            const year = parseInt(yearPart, 10);
-            const week = parseInt(weekPart, 10);
-            if (isNaN(year) || isNaN(week)) return null;
-
+            if (!weekStr?.includes('-W')) return null;
+            const [year, week] = weekStr.split('-W').map(Number);
             const jan4 = new Date(year, 0, 4);
-            const jan4Day = (jan4.getDay() + 6) % 7;
-            const monday = new Date(year, 0, 4 - jan4Day + (week - 1) * 7);
-            const sunday = new Date(monday);
-            sunday.setDate(monday.getDate() + 6);
-
-            const toIsoLocal = (dt) => {
-                const y = dt.getFullYear();
-                const m = String(dt.getMonth() + 1).padStart(2, '0');
-                const d = String(dt.getDate()).padStart(2, '0');
-                return `${y}-${m}-${d}`;
-            };
-
-            return { start: toIsoLocal(monday), end: toIsoLocal(sunday) };
+            const monday = new Date(year, 0, 4 - ((jan4.getDay() + 6) % 7) + (week - 1) * 7);
+            const sunday = new Date(monday); sunday.setDate(monday.getDate() + 6);
+            const fmt = dt => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+            return { start: fmt(monday), end: fmt(sunday) };
         }
 
         function isDateInUnifiedPeriod(dateStr) {
-            if (unifiedAdminPeriod === 'daily') {
-                const selectedDay = document.getElementById('adminUnifiedDayPicker').value;
-                return Boolean(selectedDay) && dateStr === selectedDay;
-            }
+            if (unifiedAdminPeriod === 'daily') return dateStr === document.getElementById('adminUnifiedDayPicker').value;
             if (unifiedAdminPeriod === 'weekly') {
-                const selectedWeek = document.getElementById('adminUnifiedWeekPicker').value;
-                const range = getWeekDateRange(selectedWeek);
-                return Boolean(range) && dateStr >= range.start && dateStr <= range.end;
+                const r = getWeekDateRange(document.getElementById('adminUnifiedWeekPicker').value);
+                return Boolean(r) && dateStr >= r.start && dateStr <= r.end;
             }
-            const selectedMonth = document.getElementById('adminUnifiedMonthPicker').value;
-            return Boolean(selectedMonth) && dateStr.startsWith(selectedMonth);
+            return dateStr.startsWith(document.getElementById('adminUnifiedMonthPicker').value);
         }
 
-        function computePeriodMetrics(biz) {
-            let rev = 0;
-            let exp = 0;
-            let homeExp = 0;
-            let bizExp = 0;
-            let soldUnits = 0;
-            let eggsProduced = 0;
-            let eggsDamaged = 0;
+        function openExpenseBreakdownModal(group) {
+            const modal = document.getElementById('expenseBreakdownModal');
+            const meta = {
+                home: { title: 'ගෙදර වියදම් (Home Expenses)', icon: 'fa-house-user text-amber-600', boxClass: 'bg-amber-50 border-amber-200', amountClass: 'text-amber-900' },
+                business: { title: 'Business Expenses (ව්‍යාපාර වියදම්)', icon: 'fa-briefcase text-teal-600', boxClass: 'bg-teal-50 border-teal-200', amountClass: 'text-teal-900' },
+                other: { title: 'Others (වෙනත් වියදම්)', icon: 'fa-tags text-purple-600', boxClass: 'bg-purple-50 border-purple-200', amountClass: 'text-purple-900' }
+            }[group] || { title: 'Business Expenses', icon: 'fa-briefcase text-teal-600', boxClass: 'bg-teal-50 border-teal-200', amountClass: 'text-teal-900' };
 
-            const dailySales = (window.db[biz] && window.db[biz].dailySales) || {};
-            const items = (window.db[biz] && window.db[biz].items) || [];
-            Object.keys(dailySales).forEach(date => {
-                if (isDateInUnifiedPeriod(date)) {
-                    const dayData = dailySales[date] || {};
-                    Object.keys(dayData).forEach(itemId => {
-                        const item = items.find(i => i.id === itemId);
-                        if (item) {
-                            const price = getEffectiveUnitPrice(item, date);
-                            const entry = dayData[itemId] || {};
-                            const sold = Math.max(0, (Number(entry.delivered) || 0) - (Number(entry.remaining) || 0));
-                            soldUnits += sold;
-                            rev += sold * price;
-                        }
-                    });
-                }
+            document.getElementById('expenseBreakdownTitle').innerHTML = `<i class="fa-solid ${meta.icon}"></i> <span>${meta.title}</span>`;
+            document.getElementById('expenseBreakdownPeriod').textContent = getActivePeriodDisplayLabel();
+            document.getElementById('expenseBreakdownTotalBox').className = `rounded-2xl p-3 flex justify-between items-center border ${meta.boxClass}`;
+
+            const dailyExpenses = window.db.dealers?.dailyExpenses || {};
+            const categoryTotals = {}, dateEntries = [];
+            let grandTotal = 0;
+
+            Object.keys(dailyExpenses).filter(isDateInUnifiedPeriod).sort((a, b) => b.localeCompare(a)).forEach(date => {
+                const dayObj = dailyExpenses[date] || {};
+                Object.keys(dayObj).forEach(cat => {
+                    if (getDealersExpenseGroup(cat) !== group) return;
+                    const amt = Number(dayObj[cat] || 0);
+                    if (amt <= 0) return;
+                    grandTotal += amt;
+                    categoryTotals[cat] = (categoryTotals[cat] || 0) + amt;
+                    dateEntries.push({ date, cat, amt });
+                });
             });
 
-            const dailyExpenses = (window.db[biz] && window.db[biz].dailyExpenses) || {};
+            document.getElementById('expenseBreakdownTotal').textContent = `Rs. ${grandTotal.toFixed(2)}`;
+            document.getElementById('expenseBreakdownTotal').className = `text-base font-black ${meta.amountClass}`;
+
+            document.getElementById('expenseBreakdownList').innerHTML = dateEntries.length === 0
+                ? `<p class="text-xs text-slate-400 text-center py-6">තෝරාගත් කාලසීමාවේ වියදම් සටහන් නැත.</p>`
+                : `<div class="space-y-1.5"><p class="text-[10px] font-bold text-slate-500 uppercase">Category Totals</p>${Object.keys(categoryTotals).sort((a, b) => categoryTotals[b] - categoryTotals[a]).map(cat => `<div class="flex justify-between bg-slate-50 border rounded-xl px-3 py-2 text-xs"><strong>${escapeHtml(cat)}</strong><strong class="${meta.amountClass}">Rs. ${categoryTotals[cat].toFixed(2)}</strong></div>`).join('')}</div><div class="pt-2 space-y-1"><p class="text-[10px] font-bold text-slate-500 uppercase">Daily Breakdown</p><div class="bg-white border rounded-xl p-1">${dateEntries.map(i => `<div class="flex justify-between px-2.5 py-1.5 border-b last:border-b-0 text-[11px]"><div><strong>${escapeHtml(i.cat)}</strong><p class="text-[10px] text-slate-400">${escapeHtml(i.date)}</p></div><strong>Rs. ${i.amt.toFixed(2)}</strong></div>`).join('')}</div></div>`;
+
+            modal.classList.remove('hidden');
+        }
+        function closeExpenseBreakdownModal() { document.getElementById('expenseBreakdownModal').classList.add('hidden'); }
+
+        function computePeriodMetrics(biz) {
+            let rev = 0, exp = 0, homeExp = 0, bizExp = 0, otherExp = 0, soldUnits = 0, eggsProduced = 0, eggsDamaged = 0;
+            const dailySales = window.db[biz]?.dailySales || {}, items = window.db[biz]?.items || [];
+            Object.keys(dailySales).forEach(date => {
+                if (isDateInUnifiedPeriod(date)) Object.keys(dailySales[date] || {}).forEach(itemId => {
+                    const item = items.find(i => i.id === itemId);
+                    if (item) {
+                        const e = dailySales[date][itemId] || {};
+                        const sold = Math.max(0, (Number(e.delivered) || 0) - (Number(e.remaining) || 0));
+                        soldUnits += sold; rev += sold * getEffectiveUnitPrice(item, date);
+                    }
+                });
+            });
+            const dailyExpenses = window.db[biz]?.dailyExpenses || {};
             Object.keys(dailyExpenses).forEach(date => {
                 if (isDateInUnifiedPeriod(date)) {
                     if (biz === 'dealers') {
-                        const split = splitDealersDayExpenses(dailyExpenses[date]);
-                        homeExp += split.homeExp;
-                        bizExp += split.bizExp;
-                        exp += split.totalExp;
-                    } else {
-                        Object.values(dailyExpenses[date] || {}).forEach(c => {
-                            const amt = Number(c || 0);
-                            bizExp += amt;
-                            exp += amt;
-                        });
-                    }
+                        const sp = splitDealersDayExpenses(dailyExpenses[date]);
+                        homeExp += sp.homeExp; bizExp += sp.bizExp; otherExp += sp.otherExp; exp += sp.totalExp;
+                    } else Object.values(dailyExpenses[date] || {}).forEach(c => { const a = Number(c || 0); bizExp += a; exp += a; });
                 }
             });
-
-            if (biz === 'farm') {
-                const dailyEggProd = (window.db.farm && window.db.farm.dailyEggProduction) || {};
-                Object.keys(dailyEggProd).forEach(date => {
-                    if (isDateInUnifiedPeriod(date)) {
-                        const entry = dailyEggProd[date] || {};
-                        eggsProduced += Number(entry.total || 0);
-                        eggsDamaged += Number(entry.damaged || 0);
-                    }
-                });
-            }
-
-            return {
-                rev,
-                exp,
-                homeExp,
-                bizExp,
-                netProfit: rev - exp,
-                soldUnits,
-                eggsProduced,
-                eggsDamaged
-            };
+            if (biz === 'farm') Object.keys(window.db.farm?.dailyEggProduction || {}).forEach(date => {
+                if (isDateInUnifiedPeriod(date)) { const e = window.db.farm.dailyEggProduction[date] || {}; eggsProduced += Number(e.total || 0); eggsDamaged += Number(e.damaged || 0); }
+            });
+            return { rev, exp, homeExp, bizExp, otherExp, netProfit: rev - exp, soldUnits, eggsProduced, eggsDamaged };
         }
 
         function renderBankDepositsHistory() {
             const listEl = document.getElementById('bankDepositsHistoryList');
-            if (!listEl) return;
             const deposits = getAllBankDeposits();
-            if (deposits.length === 0) {
-                listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-2">තවම බැංකු තැන්පතු ඇතුළත් කර නැත.</p>`;
-                return;
-            }
-            listEl.innerHTML = deposits.map(dep => `
+            listEl.innerHTML = deposits.length ? deposits.map(dep => `
                 <div class="flex justify-between items-center gap-2 p-2.5 bg-sky-50/70 border border-sky-200 rounded-xl">
-                    <div>
-                        <p class="text-xs font-bold text-slate-800">${escapeHtml(dep.note || 'Bank Deposit')}</p>
-                        <p class="text-[10px] text-slate-500">${escapeHtml(dep.date || '')} • <span class="font-semibold text-sky-700">${dep.biz === 'farm' ? 'Poultry Farm' : 'Food Dealers'}</span></p>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <span class="text-xs font-black text-sky-700">+ Rs. ${Number(dep.amount || 0).toFixed(2)}</span>
-                        <button onclick="deleteBankDeposit('${escapeJsAttr(dep.id)}', '${escapeJsAttr(dep.biz)}')" class="text-slate-400 hover:text-rose-600 p-1">
-                            <i class="fa-solid fa-trash-can text-xs"></i>
-                        </button>
-                    </div>
-                </div>
-            `).join('');
+                    <div><p class="text-xs font-bold text-slate-800">${escapeHtml(dep.note || 'Bank Deposit')}</p><p class="text-[10px] text-slate-500">${escapeHtml(dep.date || '')}</p></div>
+                    <div class="flex items-center gap-2"><span class="text-xs font-black text-sky-700">+ Rs. ${Number(dep.amount || 0).toFixed(2)}</span><button onclick="deleteBankDeposit('${escapeJsAttr(dep.id)}', '${escapeJsAttr(dep.biz)}')" class="text-slate-400 hover:text-rose-600 p-1"><i class="fa-solid fa-trash-can text-xs"></i></button></div>
+                </div>`).join('') : `<p class="text-xs text-slate-400 text-center py-2">තවම බැංකු තැන්පතු ඇතුළත් කර නැත.</p>`;
         }
 
         function renderUnifiedAdminDashboard() {
-            const activeVal = unifiedAdminPeriod === 'daily'
-                ? document.getElementById('adminUnifiedDayPicker').value
-                : unifiedAdminPeriod === 'weekly'
-                    ? document.getElementById('adminUnifiedWeekPicker').value
-                    : document.getElementById('adminUnifiedMonthPicker').value;
-            if (!activeVal) return;
+            const cap = getCombinedCapitalSummary(), d = computePeriodMetrics('dealers'), f = computePeriodMetrics('farm');
+            const cRev = d.rev + f.rev, cExp = d.exp + f.exp, cProfit = d.netProfit + f.netProfit;
 
-            const cap = getCombinedCapitalSummary();
-            const dMetrics = computePeriodMetrics('dealers');
-            const fMetrics = computePeriodMetrics('farm');
-
-            const combinedPeriodRev = dMetrics.rev + fMetrics.rev;
-            const combinedPeriodExp = dMetrics.exp + fMetrics.exp;
-            const combinedPeriodProfit = dMetrics.netProfit + fMetrics.netProfit;
-
-            // Combined Capital, Bank & Profit UI
             document.getElementById('unifiedAvailableCapital').innerText = `Rs. ${cap.availableCapital.toFixed(2)}`;
             document.getElementById('unifiedBaseCapital').innerText = `Rs. ${cap.baseCapital.toFixed(2)}`;
             document.getElementById('unifiedAllRev').innerText = `Rs. ${cap.totalRevenue.toFixed(2)}`;
             document.getElementById('unifiedAllExp').innerText = `Rs. ${cap.totalExpenses.toFixed(2)}`;
             document.getElementById('unifiedAllBank').innerText = `Rs. ${cap.bankBalance.toFixed(2)}`;
             document.getElementById('unifiedBankBalance').innerText = `Rs. ${cap.bankBalance.toFixed(2)}`;
+            document.getElementById('unifiedCombinedNetProfit').innerText = `Rs. ${cProfit.toFixed(2)}`;
+            document.getElementById('unifiedPeriodRev').innerText = `Rs. ${cRev.toFixed(2)}`;
+            document.getElementById('unifiedPeriodExp').innerText = `Rs. ${cExp.toFixed(2)}`;
+            document.getElementById('unifiedProfitBadge').innerText = cProfit >= 0 ? 'PROFIT' : 'LOSS';
 
-            document.getElementById('unifiedCombinedNetProfit').innerText = `Rs. ${combinedPeriodProfit.toFixed(2)}`;
-            document.getElementById('unifiedPeriodRev').innerText = `Rs. ${combinedPeriodRev.toFixed(2)}`;
-            document.getElementById('unifiedPeriodExp').innerText = `Rs. ${combinedPeriodExp.toFixed(2)}`;
+            document.getElementById('sepDealersNetProfit').innerText = `Rs. ${d.netProfit.toFixed(2)}`;
+            document.getElementById('sepDealersRev').innerText = `Rs. ${d.rev.toFixed(2)}`;
+            document.getElementById('sepDealersExp').innerText = `Rs. ${d.exp.toFixed(2)}`;
+            document.getElementById('sepDealersHomeExp').innerText = `Rs. ${d.homeExp.toFixed(2)}`;
+            document.getElementById('sepDealersBizExp').innerText = `Rs. ${d.bizExp.toFixed(2)}`;
+            document.getElementById('sepDealersOtherExp').innerText = `Rs. ${d.otherExp.toFixed(2)}`;
+            document.getElementById('sepDealersProfitBadge').innerText = d.netProfit >= 0 ? 'PROFIT' : 'LOSS';
 
-            const unifiedBadge = document.getElementById('unifiedProfitBadge');
-            if (combinedPeriodProfit >= 0) {
-                unifiedBadge.innerText = 'PROFIT';
-                unifiedBadge.className = 'text-xs px-3 py-1 rounded-full font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
-            } else {
-                unifiedBadge.innerText = 'LOSS';
-                unifiedBadge.className = 'text-xs px-3 py-1 rounded-full font-black bg-rose-500/20 text-rose-300 border border-rose-400/30';
-            }
-
-            // Food Dealers Separate UI (including Home vs Business Expenses)
-            document.getElementById('sepDealersNetProfit').innerText = `Rs. ${dMetrics.netProfit.toFixed(2)}`;
-            document.getElementById('sepDealersRev').innerText = `Rs. ${dMetrics.rev.toFixed(2)}`;
-            document.getElementById('sepDealersExp').innerText = `Rs. ${dMetrics.exp.toFixed(2)}`;
-            document.getElementById('sepDealersHomeExp').innerText = `Rs. ${dMetrics.homeExp.toFixed(2)}`;
-            document.getElementById('sepDealersBizExp').innerText = `Rs. ${dMetrics.bizExp.toFixed(2)}`;
-            const dBadge = document.getElementById('sepDealersProfitBadge');
-            if (dMetrics.netProfit >= 0) {
-                dBadge.innerText = 'PROFIT';
-                dBadge.className = 'text-[10px] px-2 py-0.5 rounded-full font-extrabold bg-emerald-50 text-emerald-700';
-            } else {
-                dBadge.innerText = 'LOSS';
-                dBadge.className = 'text-[10px] px-2 py-0.5 rounded-full font-extrabold bg-rose-50 text-rose-700';
-            }
-
-            // Poultry Farm Separate UI
-            document.getElementById('sepFarmNetProfit').innerText = `Rs. ${fMetrics.netProfit.toFixed(2)}`;
-            document.getElementById('sepFarmRev').innerText = `Rs. ${fMetrics.rev.toFixed(2)}`;
-            document.getElementById('sepFarmExp').innerText = `Rs. ${fMetrics.exp.toFixed(2)}`;
-            document.getElementById('sepFarmEggs').innerText = fMetrics.eggsProduced.toLocaleString();
-            document.getElementById('sepFarmSoldUnits').innerText = fMetrics.soldUnits.toLocaleString();
-
-            const damagedPct = fMetrics.eggsProduced > 0 ? ((fMetrics.eggsDamaged / fMetrics.eggsProduced) * 100).toFixed(1) : '0.0';
-            const marginPct = fMetrics.rev > 0 ? ((fMetrics.netProfit / fMetrics.rev) * 100).toFixed(1) : '0.0';
-            document.getElementById('sepFarmDamagedRate').innerText = `(${damagedPct}% damaged)`;
-
-            const fBadge = document.getElementById('sepFarmMarginBadge');
-            fBadge.innerText = `${marginPct}% Margin`;
-            if (fMetrics.netProfit >= 0) {
-                fBadge.className = 'text-[10px] px-2 py-0.5 rounded-full font-extrabold bg-amber-50 text-amber-800';
-            } else {
-                fBadge.className = 'text-[10px] px-2 py-0.5 rounded-full font-extrabold bg-rose-50 text-rose-700';
-            }
+            document.getElementById('sepFarmNetProfit').innerText = `Rs. ${f.netProfit.toFixed(2)}`;
+            document.getElementById('sepFarmRev').innerText = `Rs. ${f.rev.toFixed(2)}`;
+            document.getElementById('sepFarmExp').innerText = `Rs. ${f.exp.toFixed(2)}`;
+            document.getElementById('sepFarmEggs').innerText = f.eggsProduced.toLocaleString();
+            document.getElementById('sepFarmSoldUnits').innerText = f.soldUnits.toLocaleString();
+            document.getElementById('sepFarmDamagedRate').innerText = `(${f.eggsProduced > 0 ? ((f.eggsDamaged / f.eggsProduced) * 100).toFixed(1) : '0.0'}% damaged)`;
+            document.getElementById('sepFarmMarginBadge').innerText = `${f.rev > 0 ? ((f.netProfit / f.rev) * 100).toFixed(1) : '0.0'}% Margin`;
 
             renderBankDepositsHistory();
 
-            // Comparison Bar Chart: Food Dealers vs Poultry Farm
-            const ctxBar = document.getElementById('unifiedComparisonBarChart').getContext('2d');
             if (unifiedComparisonChart) unifiedComparisonChart.destroy();
-            unifiedComparisonChart = new Chart(ctxBar, {
+            unifiedComparisonChart = new Chart(document.getElementById('unifiedComparisonBarChart').getContext('2d'), {
                 type: 'bar',
                 data: {
-                    labels: ['Food Dealers', 'Poultry Farm', 'Combined (එකට)'],
+                    labels: ['Food Dealers', 'Poultry Farm', 'Combined'],
                     datasets: [
-                        {
-                            label: 'ආදායම (Revenue)',
-                            data: [dMetrics.rev, fMetrics.rev, combinedPeriodRev],
-                            backgroundColor: '#16a34a',
-                            borderRadius: 6
-                        },
-                        {
-                            label: 'වියදම් (Expenses)',
-                            data: [dMetrics.exp, fMetrics.exp, combinedPeriodExp],
-                            backgroundColor: '#e11d48',
-                            borderRadius: 6
-                        },
-                        {
-                            label: 'ශුද්ධ ලාභය (Net Profit)',
-                            data: [dMetrics.netProfit, fMetrics.netProfit, combinedPeriodProfit],
-                            backgroundColor: '#d97706',
-                            borderRadius: 6
-                        }
+                        { label: 'ආදායම', data: [d.rev, f.rev, cRev], backgroundColor: '#16a34a', borderRadius: 6 },
+                        { label: 'වියදම්', data: [d.exp, f.exp, cExp], backgroundColor: '#e11d48', borderRadius: 6 },
+                        { label: 'ලාභය', data: [d.netProfit, f.netProfit, cProfit], backgroundColor: '#d97706', borderRadius: 6 }
                     ]
                 },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    scales: { y: { beginAtZero: true } },
-                    plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } }
-                }
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
             });
 
-            // Combined Revenue vs Expenses Doughnut Chart
-            const ctxPie = document.getElementById('unifiedProfitDoughnutChart').getContext('2d');
             if (unifiedDoughnutChart) unifiedDoughnutChart.destroy();
-            unifiedDoughnutChart = new Chart(ctxPie, {
+            unifiedDoughnutChart = new Chart(document.getElementById('unifiedProfitDoughnutChart').getContext('2d'), {
                 type: 'doughnut',
-                data: {
-                    labels: ['එකාබද්ධ ආදායම (Revenue)', 'එකාබද්ධ වියදම් (Expenses)'],
-                    datasets: [{
-                        data: [combinedPeriodRev, combinedPeriodExp],
-                        backgroundColor: ['#0d9488', '#e11d48'],
-                        borderWidth: 0
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } }
-                }
+                data: { labels: ['ආදායම', 'වියදම්'], datasets: [{ data: [cRev, cExp], backgroundColor: ['#0d9488', '#e11d48'], borderWidth: 0 }] },
+                options: { responsive: true, maintainAspectRatio: false }
             });
         }
 
-        function escapeHtml(str) {
-            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-        }
-
-        function escapeJsAttr(str) {
-            return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-        }
+        function escapeHtml(str) { return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+        function escapeJsAttr(str) { return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'"); }
     </script>
 </body>
 </html>
+```
