@@ -90,12 +90,6 @@
         </form>
     </section>
 
-    <!-- TOAST / MESSAGE BOX (Replaces alert) -->
-    <div id="appToast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[120] hidden max-w-xs w-[90%] bg-slate-900 text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-2">
-        <i class="fa-solid fa-circle-check text-emerald-400 text-sm shrink-0"></i>
-        <span id="appToastText" class="leading-snug"></span>
-    </div>
-
     <!-- TOP NAVIGATION HEADER -->
     <header id="mainHeader" class="bg-gradient-to-r from-emerald-800 to-teal-900 text-white p-4 sticky top-0 z-30 shadow-md">
         <div class="flex justify-between items-center">
@@ -450,11 +444,8 @@
                 <div class="flex justify-between items-center gap-2 border-b pb-2">
                     <h3 class="text-sm font-bold text-slate-800">දෛනික වියදම් සටහන</h3>
                     <div class="flex items-center gap-1.5 flex-wrap justify-end">
-                        <button id="homeExpenseSelectBtn" type="button" onclick="toggleExpenseGroupSelectionMode('home')" class="hidden bg-amber-500 hover:bg-amber-600 text-white text-[10px] px-2.5 py-1 rounded-lg font-bold shadow-sm transition">
+                        <button id="homeExpenseSelectBtn" type="button" onclick="toggleHomeExpenseSelectionMode()" class="hidden bg-amber-500 hover:bg-amber-600 text-white text-[10px] px-2.5 py-1 rounded-lg font-bold shadow-sm transition">
                             <i class="fa-solid fa-house-user mr-1"></i>ගෙදර වියදම් Select
-                        </button>
-                        <button id="otherExpenseSelectBtn" type="button" onclick="toggleExpenseGroupSelectionMode('other')" class="hidden bg-purple-600 hover:bg-purple-700 text-white text-[10px] px-2.5 py-1 rounded-lg font-bold shadow-sm transition">
-                            <i class="fa-solid fa-tags mr-1"></i>Others Select
                         </button>
                         <button id="expensesOrderBtn" onclick="toggleOrderMode('expenses')" class="bg-slate-800 hover:bg-slate-900 text-white text-[10px] px-2.5 py-1 rounded-lg font-bold transition">
                             <i class="fa-solid fa-arrows-up-down-left-right mr-1"></i>Order වෙනස් කරන්න
@@ -462,7 +453,9 @@
                         <span id="dailyExpenseTotalBadge" class="text-xs font-extrabold text-rose-600 bg-rose-50 px-2.5 py-1 rounded-full">Rs. 0.00</span>
                     </div>
                 </div>
-                <p id="expenseGroupHelperBanner" class="hidden text-[11px] bg-amber-50 text-amber-900 border border-amber-200 rounded-xl px-3 py-2 font-semibold"></p>
+                <p id="homeExpenseHelperBanner" class="hidden text-[11px] bg-amber-50 text-amber-900 border border-amber-200 rounded-xl px-3 py-2 font-semibold">
+                    ගෙදර වියදම් වර්ග මත tap/click කර select කරන්න. අවසන් වූ පසු <strong>Confirm Selection</strong> ඔබන්න (සියලු වියදම් ලැයිස්තුවේම පවතී).
+                </p>
                 <!-- Search Bar for Expense Categories -->
                 <div class="relative">
                     <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-xs text-slate-400"></i>
@@ -544,7 +537,7 @@
             <!-- 2. SEPARATE PROFIT / REVENUE / EXPENSES CARDS (FOOD DEALERS VS POULTRY FARM) -->
             <div class="grid grid-cols-1 gap-3">
                 <!-- Food Dealers Separate Box -->
-                <div class="bg-white p-4 rounded-2xl shadow-sm border-l-4 border-emerald-600 space-y-2.5">
+                <div class="bg-white p-4 rounded-2xl shadow-sm border-l-4 border-emerald-600 space-y-2">
                     <div class="flex justify-between items-center">
                         <div class="flex items-center gap-2">
                             <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs"><i class="fa-solid fa-shop"></i></span>
@@ -566,24 +559,15 @@
                             <strong id="sepDealersExp" class="text-rose-700 font-extrabold">Rs. 0.00</strong>
                         </div>
                     </div>
-                    <!-- Clickable Expense Breakdown Boxes: Home, Business, Others -->
-                    <p class="text-[9px] font-bold text-slate-400 uppercase tracking-wide pt-0.5">වියදම් ලැයිස්තුව බැලීමට Box එක මත Tap කරන්න:</p>
-                    <div class="grid grid-cols-3 gap-2 text-[10px]">
-                        <button type="button" onclick="openExpenseBreakdownModal('home')" class="text-left bg-amber-50/90 hover:bg-amber-100 border border-amber-200 rounded-xl p-2 transition active:scale-95">
-                            <span class="text-amber-800 block text-[9px] font-bold leading-tight"><i class="fa-solid fa-house-user mr-1"></i>ගෙදර වියදම්</span>
-                            <strong id="sepDealersHomeExp" class="text-amber-950 font-extrabold block mt-1">Rs. 0.00</strong>
-                            <span class="text-[8px] text-amber-700 font-semibold">බලන්න &rarr;</span>
-                        </button>
-                        <button type="button" onclick="openExpenseBreakdownModal('business')" class="text-left bg-teal-50/90 hover:bg-teal-100 border border-teal-200 rounded-xl p-2 transition active:scale-95">
-                            <span class="text-teal-800 block text-[9px] font-bold leading-tight"><i class="fa-solid fa-briefcase mr-1"></i>Business</span>
-                            <strong id="sepDealersBizExp" class="text-teal-950 font-extrabold block mt-1">Rs. 0.00</strong>
-                            <span class="text-[8px] text-teal-700 font-semibold">බලන්න &rarr;</span>
-                        </button>
-                        <button type="button" onclick="openExpenseBreakdownModal('other')" class="text-left bg-purple-50/90 hover:bg-purple-100 border border-purple-200 rounded-xl p-2 transition active:scale-95">
-                            <span class="text-purple-800 block text-[9px] font-bold leading-tight"><i class="fa-solid fa-tags mr-1"></i>Others</span>
-                            <strong id="sepDealersOtherExp" class="text-purple-950 font-extrabold block mt-1">Rs. 0.00</strong>
-                            <span class="text-[8px] text-purple-700 font-semibold">බලන්න &rarr;</span>
-                        </button>
+                    <div class="grid grid-cols-2 gap-2 text-[11px]">
+                        <div class="bg-amber-50/80 border border-amber-200/70 rounded-xl p-2">
+                            <span class="text-amber-800 block text-[10px] font-bold"><i class="fa-solid fa-house-user mr-1"></i>ගෙදර වියදම් (Home)</span>
+                            <strong id="sepDealersHomeExp" class="text-amber-900 font-extrabold">Rs. 0.00</strong>
+                        </div>
+                        <div class="bg-teal-50/80 border border-teal-200/70 rounded-xl p-2">
+                            <span class="text-teal-800 block text-[10px] font-bold"><i class="fa-solid fa-briefcase mr-1"></i>Business Expenses</span>
+                            <strong id="sepDealersBizExp" class="text-teal-900 font-extrabold">Rs. 0.00</strong>
+                        </div>
                     </div>
                 </div>
 
@@ -652,32 +636,6 @@
         </section>
 
     </main>
-
-    <!-- MODAL: EXPENSE GROUP BREAKDOWN LIST (HOME / BUSINESS / OTHERS) -->
-    <div id="expenseBreakdownModal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl p-4 space-y-3 max-h-[82vh] flex flex-col">
-            <div class="flex justify-between items-start border-b pb-2.5">
-                <div>
-                    <h3 id="expenseBreakdownTitle" class="text-sm font-black text-slate-800 flex items-center gap-1.5"></h3>
-                    <p id="expenseBreakdownPeriod" class="text-[10px] font-semibold text-slate-500 mt-0.5"></p>
-                </div>
-                <button onclick="closeExpenseBreakdownModal()" class="text-slate-400 hover:text-slate-700 p-1">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-
-            <div id="expenseBreakdownTotalBox" class="rounded-2xl p-3 flex justify-between items-center border">
-                <span class="text-xs font-bold text-slate-700">මුළු එකතුව (Total)</span>
-                <span id="expenseBreakdownTotal" class="text-base font-black text-slate-900">Rs. 0.00</span>
-            </div>
-
-            <div id="expenseBreakdownList" class="space-y-2 overflow-y-auto flex-1 pr-0.5"></div>
-
-            <button type="button" onclick="closeExpenseBreakdownModal()" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-2.5 rounded-xl text-xs">
-                වසන්න (Close)
-            </button>
-        </div>
-    </div>
 
     <!-- MODAL: BANK DEPOSIT (ADD MONEY TO BANK -> DEDUCT FROM AVAILABLE CAPITAL) -->
     <div id="bankDepositModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
@@ -930,7 +888,6 @@
                 capital: 0,
                 bankDeposits: [],
                 homeExpenseCategories: [],
-                otherExpenseCategories: [],
                 shops: [
                     { id: 'dshop_1', name: 'සුපිරි වෙළඳසැල (City Mart)' },
                     { id: 'dshop_2', name: 'තේ කඩේ (Tea Center)' },
@@ -974,25 +931,12 @@
         let expenseSearchQuery = '';
         let unifiedAdminPeriod = 'monthly';
         let orderEditing = { shops: false, expenses: false };
-
-        // Selection mode for Food Dealers expense groups: null | 'home' | 'other'
-        let expenseGroupSelecting = null;
-        let draftExpenseGroupSet = new Set();
+        let homeExpenseSelecting = false;
+        let draftHomeExpenseSet = new Set();
         let draggedIndex = null;
-        let toastTimer = null;
 
         let unifiedComparisonChart = null;
         let unifiedDoughnutChart = null;
-
-        function showToast(msg) {
-            const toast = document.getElementById('appToast');
-            const text = document.getElementById('appToastText');
-            if (!toast || !text) return;
-            text.textContent = msg;
-            toast.classList.remove('hidden');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
-        }
 
         window.onload = function() {
             loadLocalDatabase();
@@ -1009,7 +953,6 @@
             if (!Array.isArray(window.db.dealers.bankDeposits)) window.db.dealers.bankDeposits = [];
             if (!Array.isArray(window.db.farm.bankDeposits)) window.db.farm.bankDeposits = [];
             if (!Array.isArray(window.db.dealers.homeExpenseCategories)) window.db.dealers.homeExpenseCategories = [];
-            if (!Array.isArray(window.db.dealers.otherExpenseCategories)) window.db.dealers.otherExpenseCategories = [];
             if (!Array.isArray(window.db.dealers.expenseCategories)) window.db.dealers.expenseCategories = [];
             if (!window.db.dealers.dailyExpenses) window.db.dealers.dailyExpenses = {};
         };
@@ -1041,119 +984,80 @@
             }
         }
 
-        // FOOD DEALERS EXPENSE GROUP HELPERS: 'home' | 'other' | 'business'
-        function getDealersExpenseGroup(cat) {
+        // FOOD DEALERS HOME VS BUSINESS EXPENSE HELPERS
+        function isDealersHomeCategory(cat) {
             const homeList = (window.db.dealers && window.db.dealers.homeExpenseCategories) || [];
-            const otherList = (window.db.dealers && window.db.dealers.otherExpenseCategories) || [];
-            if (homeList.includes(cat)) return 'home';
-            if (otherList.includes(cat)) return 'other';
-            return 'business';
+            return homeList.includes(cat);
         }
 
         function splitDealersDayExpenses(dayExpensesObj) {
             let homeExp = 0;
             let bizExp = 0;
-            let otherExp = 0;
             const entries = dayExpensesObj || {};
             Object.keys(entries).forEach(cat => {
                 const amt = Number(entries[cat] || 0);
-                const group = getDealersExpenseGroup(cat);
-                if (group === 'home') homeExp += amt;
-                else if (group === 'other') otherExp += amt;
-                else bizExp += amt;
+                if (isDealersHomeCategory(cat)) {
+                    homeExp += amt;
+                } else {
+                    bizExp += amt;
+                }
             });
             return {
                 homeExp,
                 bizExp,
-                otherExp,
-                totalExp: homeExp + bizExp + otherExp
+                totalExp: homeExp + bizExp
             };
         }
 
-        function updateExpenseGroupButtonsUI() {
-            const homeBtn = document.getElementById('homeExpenseSelectBtn');
-            const otherBtn = document.getElementById('otherExpenseSelectBtn');
-            const banner = document.getElementById('expenseGroupHelperBanner');
-            if (!homeBtn || !otherBtn || !banner) return;
+        function updateHomeExpenseButtonUI() {
+            const btn = document.getElementById('homeExpenseSelectBtn');
+            const banner = document.getElementById('homeExpenseHelperBanner');
+            if (!btn || !banner) return;
 
             if (activeBusiness !== 'dealers') {
-                homeBtn.classList.add('hidden');
-                otherBtn.classList.add('hidden');
+                btn.classList.add('hidden');
                 banner.classList.add('hidden');
                 return;
             }
 
-            homeBtn.classList.remove('hidden');
-            otherBtn.classList.remove('hidden');
-
-            if (expenseGroupSelecting === 'home') {
-                homeBtn.className = "bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] px-2.5 py-1 rounded-lg font-extrabold shadow-sm transition";
-                homeBtn.innerHTML = `<i class="fa-solid fa-check mr-1"></i>Confirm Selection`;
-                otherBtn.className = "bg-slate-300 text-slate-500 text-[10px] px-2.5 py-1 rounded-lg font-bold cursor-not-allowed";
-                otherBtn.disabled = true;
-                homeBtn.disabled = false;
-                banner.className = "text-[11px] bg-amber-50 text-amber-900 border border-amber-200 rounded-xl px-3 py-2 font-semibold";
-                banner.innerHTML = `<strong>ගෙදර වියදම්</strong> වර්ග මත tap/click කර select කරන්න. අවසන් වූ පසු <strong>Confirm Selection</strong> ඔබන්න.`;
-                banner.classList.remove('hidden');
-            } else if (expenseGroupSelecting === 'other') {
-                otherBtn.className = "bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] px-2.5 py-1 rounded-lg font-extrabold shadow-sm transition";
-                otherBtn.innerHTML = `<i class="fa-solid fa-check mr-1"></i>Confirm Selection`;
-                homeBtn.className = "bg-slate-300 text-slate-500 text-[10px] px-2.5 py-1 rounded-lg font-bold cursor-not-allowed";
-                homeBtn.disabled = true;
-                otherBtn.disabled = false;
-                banner.className = "text-[11px] bg-purple-50 text-purple-900 border border-purple-200 rounded-xl px-3 py-2 font-semibold";
-                banner.innerHTML = `<strong>Others (වෙනත් වියදම්)</strong> වර්ග මත tap/click කර select කරන්න. අවසන් වූ පසු <strong>Confirm Selection</strong> ඔබන්න.`;
+            btn.classList.remove('hidden');
+            if (homeExpenseSelecting) {
+                btn.className = "bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] px-2.5 py-1 rounded-lg font-extrabold shadow-sm transition";
+                btn.innerHTML = `<i class="fa-solid fa-check mr-1"></i>Confirm Selection`;
                 banner.classList.remove('hidden');
             } else {
-                homeBtn.disabled = false;
-                otherBtn.disabled = false;
-                homeBtn.className = "bg-amber-500 hover:bg-amber-600 text-white text-[10px] px-2.5 py-1 rounded-lg font-bold shadow-sm transition";
-                homeBtn.innerHTML = `<i class="fa-solid fa-house-user mr-1"></i>ගෙදර වියදම් Select`;
-                otherBtn.className = "bg-purple-600 hover:bg-purple-700 text-white text-[10px] px-2.5 py-1 rounded-lg font-bold shadow-sm transition";
-                otherBtn.innerHTML = `<i class="fa-solid fa-tags mr-1"></i>Others Select`;
+                btn.className = "bg-amber-500 hover:bg-amber-600 text-white text-[10px] px-2.5 py-1 rounded-lg font-bold shadow-sm transition";
+                btn.innerHTML = `<i class="fa-solid fa-house-user mr-1"></i>ගෙදර වියදම් Select`;
                 banner.classList.add('hidden');
             }
         }
 
-        function toggleExpenseGroupSelectionMode(group) {
+        function toggleHomeExpenseSelectionMode() {
             if (activeBusiness !== 'dealers') return;
-            if (!expenseGroupSelecting) {
-                expenseGroupSelecting = group;
+            if (!homeExpenseSelecting) {
+                homeExpenseSelecting = true;
                 orderEditing.expenses = false;
                 updateOrderButtonsUI();
-                const sourceList = group === 'home'
-                    ? (window.db.dealers.homeExpenseCategories || [])
-                    : (window.db.dealers.otherExpenseCategories || []);
-                draftExpenseGroupSet = new Set(sourceList);
-                updateExpenseGroupButtonsUI();
+                draftHomeExpenseSet = new Set(window.db.dealers.homeExpenseCategories || []);
+                updateHomeExpenseButtonUI();
                 loadDailyExpenses();
-            } else if (expenseGroupSelecting === group) {
-                const selected = Array.from(draftExpenseGroupSet);
-                if (group === 'home') {
-                    window.db.dealers.homeExpenseCategories = selected;
-                    // Remove any category assigned to 'home' from 'other' so groups stay mutually exclusive
-                    window.db.dealers.otherExpenseCategories = (window.db.dealers.otherExpenseCategories || []).filter(c => !draftExpenseGroupSet.has(c));
-                    showToast('ගෙදර වියදම් වර්ග සුරැකුණි. Admin එකේ වෙනම පෙන්වයි!');
-                } else {
-                    window.db.dealers.otherExpenseCategories = selected;
-                    // Remove any category assigned to 'other' from 'home'
-                    window.db.dealers.homeExpenseCategories = (window.db.dealers.homeExpenseCategories || []).filter(c => !draftExpenseGroupSet.has(c));
-                    showToast('Others (වෙනත් වියදම්) වර්ග සුරැකුණි. Admin එකේ වෙනම පෙන්වයි!');
-                }
-                expenseGroupSelecting = null;
+            } else {
+                window.db.dealers.homeExpenseCategories = Array.from(draftHomeExpenseSet);
+                homeExpenseSelecting = false;
                 triggerSave();
-                updateExpenseGroupButtonsUI();
+                updateHomeExpenseButtonUI();
                 loadDailyExpenses();
                 updateCapitalDisplays('dealers');
+                alert('ගෙදර වියදම් වර්ග ස්ථිරව තෝරා සුරැකුණි. ලැයිස්තුවේ සියල්ල එකට පවතින අතර Admin එකට වෙනම යයි!');
             }
         }
 
-        function toggleDraftExpenseGroupCategory(cat) {
-            if (!expenseGroupSelecting) return;
-            if (draftExpenseGroupSet.has(cat)) {
-                draftExpenseGroupSet.delete(cat);
+        function toggleDraftHomeExpenseCategory(cat) {
+            if (!homeExpenseSelecting) return;
+            if (draftHomeExpenseSet.has(cat)) {
+                draftHomeExpenseSet.delete(cat);
             } else {
-                draftExpenseGroupSet.add(cat);
+                draftHomeExpenseSet.add(cat);
             }
             loadDailyExpenses();
         }
@@ -1297,12 +1201,12 @@
         }
 
         function deleteBankDeposit(depositId, biz) {
+            if (!confirm('මෙම බැංකු තැන්පතු සටහන ඉවත් කිරීමට අවශ්‍යද?')) return;
             const targetBiz = biz === 'farm' ? 'farm' : 'dealers';
             window.db[targetBiz].bankDeposits = (window.db[targetBiz].bankDeposits || []).filter(d => d.id !== depositId);
             triggerSave();
             updateCapitalDisplays(activeBusiness);
             window.refreshCurrentView();
-            showToast('බැංකු තැන්පතු සටහන ඉවත් කරන ලදී.');
         }
 
         function openCapitalModal() {
@@ -1440,8 +1344,8 @@
             if (!orderEditing[type]) {
                 orderEditing[type] = true;
                 if (type === 'expenses') {
-                    expenseGroupSelecting = null;
-                    updateExpenseGroupButtonsUI();
+                    homeExpenseSelecting = false;
+                    updateHomeExpenseButtonUI();
                 }
                 updateOrderButtonsUI();
                 if (type === 'shops') {
@@ -1457,10 +1361,10 @@
                 if (type === 'shops') {
                     if (activeBusiness === 'dealers') renderDealersShopsGrid();
                     else renderFarmShopsGrid();
-                    showToast('කඩවල් වල order එක ස්ථිරව සුරැකුණි!');
+                    alert('කඩවල් වල order එක ස්ථිරව සුරැකුණි (Order Stabilized)!');
                 } else if (type === 'expenses') {
                     loadDailyExpenses();
-                    showToast('දෛනික වියදම් වර්ග වල order එක ස්ථිරව සුරැකුණි!');
+                    alert('දෛනික වියදම් වර්ග වල order එක ස්ථිරව සුරැකුණි (Order Stabilized)!');
                 }
             }
         }
@@ -1558,7 +1462,7 @@
             activeBusiness = null;
             orderEditing.shops = false;
             orderEditing.expenses = false;
-            expenseGroupSelecting = null;
+            homeExpenseSelecting = false;
             hideAllViews();
             document.getElementById('view-landing').classList.remove('hidden');
             document.getElementById('bottomNav').classList.add('hidden');
@@ -1575,7 +1479,7 @@
             activeBusiness = biz;
             orderEditing.shops = false;
             orderEditing.expenses = false;
-            expenseGroupSelecting = null;
+            homeExpenseSelecting = false;
             document.getElementById('switchBizBtn').classList.remove('hidden');
             document.getElementById('bottomNav').classList.remove('hidden');
 
@@ -1663,7 +1567,7 @@
                 renderItemsTab();
             } else if (tab === 'expenses') {
                 updateOrderButtonsUI();
-                updateExpenseGroupButtonsUI();
+                updateHomeExpenseButtonUI();
                 document.getElementById('view-expenses').classList.remove('hidden');
                 loadDailyExpenses();
             } else if (tab === 'admin') {
@@ -2014,13 +1918,13 @@
         }
 
         function deleteShop(shopId) {
+            if (!confirm('ඔබට මෙය ඉවත් කිරීමට අවශ්‍යද?')) return;
             window.db[activeBusiness].shops = (window.db[activeBusiness].shops || []).filter(s => s.id !== shopId);
             window.db[activeBusiness].items = (window.db[activeBusiness].items || []).filter(i => i.shopId !== shopId);
             triggerSave();
             
             if (activeBusiness === 'dealers') renderDealersShopsGrid();
             else renderFarmShopsGrid();
-            showToast('කඩය ඉවත් කරන ලදී.');
         }
 
         function openChangePriceModal(itemId, currentPrice) {
@@ -2128,7 +2032,7 @@
             const price = parseFloat(document.getElementById('itemPriceInput').value);
 
             if (selectedShopIds.length === 0) {
-                showToast('කරුණාකර අවම වශයෙන් එක් කඩයක් / ගණුදෙනුකරුවෙකු තෝරන්න.');
+                alert('කරුණාකර අවම වශයෙන් එක් කඩයක් / ගණුදෙනුකරුවෙකු තෝරන්න.');
                 return;
             }
             if (!name || isNaN(price)) return;
@@ -2152,10 +2056,10 @@
         }
 
         function deleteItem(itemId) {
+            if (!confirm('ඔබට මෙම භාණ්ඩය ඉවත් කිරීමට අවශ්‍යද?')) return;
             window.db[activeBusiness].items = (window.db[activeBusiness].items || []).filter(i => i.id !== itemId);
             triggerSave();
             renderItemsTab();
-            showToast('භාණ්ඩය ඉවත් කරන ලදී.');
         }
 
         // SHARED EXPENSES TRACKER LOGIC
@@ -2165,7 +2069,7 @@
         }
 
         function loadDailyExpenses() {
-            updateExpenseGroupButtonsUI();
+            updateHomeExpenseButtonUI();
             const date = document.getElementById('expenseDateInput').value;
             const container = document.getElementById('expensesListContainer');
             container.innerHTML = '';
@@ -2194,54 +2098,37 @@
             filteredEntries.forEach(({ cat, idx }) => {
                 const cost = dayExpenses[cat] || 0;
                 const isDealers = activeBusiness === 'dealers';
-                const savedGroup = isDealers ? getDealersExpenseGroup(cat) : 'business';
-                const isDraftSelected = Boolean(expenseGroupSelecting && draftExpenseGroupSet.has(cat));
+                const isHome = isDealers && (homeExpenseSelecting ? draftHomeExpenseSet.has(cat) : isDealersHomeCategory(cat));
 
                 const itemRow = document.createElement('div');
                 let rowClasses = `flex items-center justify-between gap-2 p-2.5 rounded-xl border transition `;
-                if (expenseGroupSelecting && isDealers) {
-                    if (expenseGroupSelecting === 'home') {
-                        rowClasses += isDraftSelected
-                            ? 'bg-amber-100/90 border-amber-500 ring-2 ring-amber-300 cursor-pointer'
-                            : 'bg-slate-50 border-slate-200 hover:border-amber-400 cursor-pointer';
-                    } else {
-                        rowClasses += isDraftSelected
-                            ? 'bg-purple-100/90 border-purple-500 ring-2 ring-purple-300 cursor-pointer'
-                            : 'bg-slate-50 border-slate-200 hover:border-purple-400 cursor-pointer';
-                    }
+                if (homeExpenseSelecting && isDealers) {
+                    rowClasses += isHome
+                        ? 'bg-amber-100/90 border-amber-500 ring-2 ring-amber-300 cursor-pointer'
+                        : 'bg-slate-50 border-slate-200 hover:border-amber-400 cursor-pointer';
                     itemRow.onclick = (ev) => {
                         if (ev.target && ev.target.tagName === 'INPUT') return;
-                        toggleDraftExpenseGroupCategory(cat);
+                        toggleDraftHomeExpenseCategory(cat);
                     };
                 } else {
-                    if (savedGroup === 'home') rowClasses += 'bg-amber-50/70 border-amber-300 ';
-                    else if (savedGroup === 'other') rowClasses += 'bg-purple-50/70 border-purple-300 ';
-                    else rowClasses += 'bg-slate-50 border-slate-200 ';
-
+                    rowClasses += isHome
+                        ? 'bg-amber-50/70 border-amber-300 '
+                        : 'bg-slate-50 border-slate-200 ';
                     if (orderEditing.expenses) {
                         rowClasses += 'border-emerald-500 ring-2 ring-emerald-200 cursor-grab active:cursor-grabbing';
                     }
                 }
                 itemRow.className = rowClasses;
 
-                let tagBadge = '';
-                if (isDealers) {
-                    if (savedGroup === 'home') {
-                        tagBadge = `<span class="ml-1.5 text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-amber-200 text-amber-950">ගෙදර</span>`;
-                    } else if (savedGroup === 'other') {
-                        tagBadge = `<span class="ml-1.5 text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-purple-200 text-purple-950">Others</span>`;
-                    } else {
-                        tagBadge = `<span class="ml-1.5 text-[9px] font-bold px-1.5 py-0.5 rounded bg-teal-100 text-teal-800">Business</span>`;
-                    }
-                }
-
-                const checkboxIcon = expenseGroupSelecting && isDealers
-                    ? `<span class="${expenseGroupSelecting === 'home' ? 'text-amber-700' : 'text-purple-700'} text-sm px-0.5"><i class="fa-solid ${isDraftSelected ? 'fa-square-check' : 'fa-square'}"></i></span>`
+                const tagBadge = isDealers
+                    ? (isHome
+                        ? `<span class="ml-1.5 text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-amber-200 text-amber-950">ගෙදර</span>`
+                        : `<span class="ml-1.5 text-[9px] font-bold px-1.5 py-0.5 rounded bg-teal-100 text-teal-800">Business</span>`)
                     : '';
 
                 itemRow.innerHTML = `
                     ${orderEditing.expenses ? `<span class="text-emerald-600 text-xs px-1"><i class="fa-solid fa-grip-vertical"></i></span>` : ''}
-                    ${checkboxIcon}
+                    ${homeExpenseSelecting && isDealers ? `<span class="text-amber-700 text-sm px-0.5"><i class="fa-solid ${isHome ? 'fa-square-check' : 'fa-square'}"></i></span>` : ''}
                     <span class="text-xs font-bold text-slate-700 flex-1">${escapeHtml(cat)}${tagBadge}</span>
                     <div class="w-32 relative">
                         <span class="absolute left-2.5 top-2 text-xs text-slate-400 font-semibold">Rs.</span>
@@ -2310,20 +2197,6 @@
             renderUnifiedAdminDashboard();
         }
 
-        function getActivePeriodDisplayLabel() {
-            if (unifiedAdminPeriod === 'daily') {
-                const d = document.getElementById('adminUnifiedDayPicker').value;
-                return `දිනය: ${d}`;
-            }
-            if (unifiedAdminPeriod === 'weekly') {
-                const w = document.getElementById('adminUnifiedWeekPicker').value;
-                const range = getWeekDateRange(w);
-                return range ? `සතිය: ${range.start} - ${range.end}` : `සතිය: ${w}`;
-            }
-            const m = document.getElementById('adminUnifiedMonthPicker').value;
-            return `මාසය: ${m}`;
-        }
-
         function getWeekDateRange(weekStr) {
             if (!weekStr || !weekStr.includes('-W')) return null;
             const [yearPart, weekPart] = weekStr.split('-W');
@@ -2361,111 +2234,11 @@
             return Boolean(selectedMonth) && dateStr.startsWith(selectedMonth);
         }
 
-        // EXPENSE BREAKDOWN MODAL (HOME / BUSINESS / OTHERS)
-        function openExpenseBreakdownModal(group) {
-            const modal = document.getElementById('expenseBreakdownModal');
-            const titleEl = document.getElementById('expenseBreakdownTitle');
-            const periodEl = document.getElementById('expenseBreakdownPeriod');
-            const totalBox = document.getElementById('expenseBreakdownTotalBox');
-            const totalEl = document.getElementById('expenseBreakdownTotal');
-            const listEl = document.getElementById('expenseBreakdownList');
-
-            const groupMeta = {
-                home: {
-                    title: 'ගෙදර වියදම් (Home Expenses)',
-                    icon: 'fa-house-user text-amber-600',
-                    boxClass: 'bg-amber-50 border-amber-200',
-                    amountClass: 'text-amber-900'
-                },
-                business: {
-                    title: 'Business Expenses (ව්‍යාපාර වියදම්)',
-                    icon: 'fa-briefcase text-teal-600',
-                    boxClass: 'bg-teal-50 border-teal-200',
-                    amountClass: 'text-teal-900'
-                },
-                other: {
-                    title: 'Others (වෙනත් වියදම්)',
-                    icon: 'fa-tags text-purple-600',
-                    boxClass: 'bg-purple-50 border-purple-200',
-                    amountClass: 'text-purple-900'
-                }
-            };
-
-            const meta = groupMeta[group] || groupMeta.business;
-            titleEl.innerHTML = `<i class="fa-solid ${meta.icon}"></i> <span>${meta.title}</span>`;
-            periodEl.textContent = getActivePeriodDisplayLabel();
-            totalBox.className = `rounded-2xl p-3 flex justify-between items-center border ${meta.boxClass}`;
-
-            const dailyExpenses = (window.db.dealers && window.db.dealers.dailyExpenses) || {};
-            const categoryTotals = {};
-            const dateEntries = [];
-            let grandTotal = 0;
-
-            Object.keys(dailyExpenses)
-                .filter(date => isDateInUnifiedPeriod(date))
-                .sort((a, b) => b.localeCompare(a))
-                .forEach(date => {
-                    const dayObj = dailyExpenses[date] || {};
-                    Object.keys(dayObj).forEach(cat => {
-                        if (getDealersExpenseGroup(cat) !== group) return;
-                        const amt = Number(dayObj[cat] || 0);
-                        if (amt <= 0) return;
-                        grandTotal += amt;
-                        categoryTotals[cat] = (categoryTotals[cat] || 0) + amt;
-                        dateEntries.push({ date, cat, amt });
-                    });
-                });
-
-            totalEl.textContent = `Rs. ${grandTotal.toFixed(2)}`;
-            totalEl.className = `text-base font-black ${meta.amountClass}`;
-
-            if (dateEntries.length === 0) {
-                listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">තෝරාගත් කාලසීමාවේ මෙම වර්ගයට වියදම් සටහන් නැත.</p>`;
-            } else {
-                const summaryHtml = Object.keys(categoryTotals)
-                    .sort((a, b) => categoryTotals[b] - categoryTotals[a])
-                    .map(cat => `
-                        <div class="flex justify-between items-center bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
-                            <span class="text-xs font-bold text-slate-700">${escapeHtml(cat)}</span>
-                            <span class="text-xs font-black ${meta.amountClass}">Rs. ${categoryTotals[cat].toFixed(2)}</span>
-                        </div>
-                    `).join('');
-
-                const detailHtml = dateEntries.map(item => `
-                    <div class="flex justify-between items-center px-2.5 py-1.5 border-b border-slate-100 last:border-b-0">
-                        <div>
-                            <p class="text-[11px] font-bold text-slate-700">${escapeHtml(item.cat)}</p>
-                            <p class="text-[10px] text-slate-400">${escapeHtml(item.date)}</p>
-                        </div>
-                        <span class="text-[11px] font-extrabold text-slate-800">Rs. ${item.amt.toFixed(2)}</span>
-                    </div>
-                `).join('');
-
-                listEl.innerHTML = `
-                    <div class="space-y-1.5">
-                        <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wide">වර්ගය අනුව එකතුව (Category Totals)</p>
-                        ${summaryHtml}
-                    </div>
-                    <div class="pt-2 space-y-1">
-                        <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wide">දිනපතා විස්තර (Daily Breakdown)</p>
-                        <div class="bg-white border border-slate-200 rounded-xl p-1">${detailHtml}</div>
-                    </div>
-                `;
-            }
-
-            modal.classList.remove('hidden');
-        }
-
-        function closeExpenseBreakdownModal() {
-            document.getElementById('expenseBreakdownModal').classList.add('hidden');
-        }
-
         function computePeriodMetrics(biz) {
             let rev = 0;
             let exp = 0;
             let homeExp = 0;
             let bizExp = 0;
-            let otherExp = 0;
             let soldUnits = 0;
             let eggsProduced = 0;
             let eggsDamaged = 0;
@@ -2495,7 +2268,6 @@
                         const split = splitDealersDayExpenses(dailyExpenses[date]);
                         homeExp += split.homeExp;
                         bizExp += split.bizExp;
-                        otherExp += split.otherExp;
                         exp += split.totalExp;
                     } else {
                         Object.values(dailyExpenses[date] || {}).forEach(c => {
@@ -2523,7 +2295,6 @@
                 exp,
                 homeExp,
                 bizExp,
-                otherExp,
                 netProfit: rev - exp,
                 soldUnits,
                 eggsProduced,
@@ -2592,13 +2363,12 @@
                 unifiedBadge.className = 'text-xs px-3 py-1 rounded-full font-black bg-rose-500/20 text-rose-300 border border-rose-400/30';
             }
 
-            // Food Dealers Separate UI (Home vs Business vs Others)
+            // Food Dealers Separate UI (including Home vs Business Expenses)
             document.getElementById('sepDealersNetProfit').innerText = `Rs. ${dMetrics.netProfit.toFixed(2)}`;
             document.getElementById('sepDealersRev').innerText = `Rs. ${dMetrics.rev.toFixed(2)}`;
             document.getElementById('sepDealersExp').innerText = `Rs. ${dMetrics.exp.toFixed(2)}`;
             document.getElementById('sepDealersHomeExp').innerText = `Rs. ${dMetrics.homeExp.toFixed(2)}`;
             document.getElementById('sepDealersBizExp').innerText = `Rs. ${dMetrics.bizExp.toFixed(2)}`;
-            document.getElementById('sepDealersOtherExp').innerText = `Rs. ${dMetrics.otherExp.toFixed(2)}`;
             const dBadge = document.getElementById('sepDealersProfitBadge');
             if (dMetrics.netProfit >= 0) {
                 dBadge.innerText = 'PROFIT';
@@ -2696,4 +2466,3 @@
     </script>
 </body>
 </html>
-```
